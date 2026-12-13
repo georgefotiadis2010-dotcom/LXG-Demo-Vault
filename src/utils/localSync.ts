@@ -63,7 +63,7 @@ function buildRemoteUrl(relativePath: string): string {
 
 export async function fetchLocalDemoManifest(): Promise<LocalDemoManifest | null> {
   try {
-    const res = await fetch('./demos/manifest.json');
+    const res = await fetch('./demos/manifest.json', { cache: 'no-store' });
     if (!res.ok) return null;
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) return null;

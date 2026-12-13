@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lxg-demo-vault-v1';
+const CACHE_NAME = 'lxg-demo-vault-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,8 +38,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Skip blob:, chrome-extension:, or non-http(s) requests
   if (!url.protocol.startsWith('http')) return;
+
+  // Never serve stale demos/manifest.json or audio files from SW cache (audio is cached in IndexedDB)
+  if (url.pathname.includes('/demos/')) {
+    return;
+  }
 
   // Navigation requests: network-first with cached index.html fallback for instant offline launch
   if (request.mode === 'navigate') {
