@@ -101,6 +101,45 @@ export async function updateTrackMetadata(track: Track): Promise<void> {
   await txDone(tx);
 }
 
+export async function saveTracksMetadataBatch(tracks: Track[]): Promise<void> {
+  if (tracks.length === 0) return;
+  const db = await openVaultDB();
+  const tx = db.transaction(STORE_TRACKS, 'readwrite');
+  const store = tx.objectStore(STORE_TRACKS);
+  for (const track of tracks) {
+    store.put({
+      ...track,
+      combinedScore: computeCombinedScore(track.georgeRating, track.alexiRating),
+    });
+  }
+  await txDone(tx);
+}
+
+export async function saveTrackAudioBlob(id: string, blob: Blob): Promise<void> {
+  const db = await openVaultDB();
+  const tx = db.transaction([STORE_TRACKS, STORE_AUDIO], 'readwrite');
+  const record: AudioBlobRecord = {
+    id,
+    blob,
+    mimeType: blob.type || 'audio/mpeg',
+    fileSize: blob.size,
+  };
+  tx.objectStore(STORE_AUDIO).put(record);
+  const trackReq = tx.objectStore(STORE_TRACKS).get(id) as IDBRequest<Track | undefined>;
+  trackReq.onsuccess = () => {
+    const existing = trackReq.result;
+    if (existing) {
+      tx.objectStore(STORE_TRACKS).put({
+        ...existing,
+        hasAudio: true,
+        fileSize: blob.size,
+        mimeType: blob.type || existing.mimeType,
+      });
+    }
+  };
+  await txDone(tx);
+}
+
 export async function getTrackAudioBlob(id: string): Promise<Blob | null> {
   const db = await openVaultDB();
   const tx = db.transaction(STORE_AUDIO, 'readonly');

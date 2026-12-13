@@ -1,6 +1,10 @@
-import { saveTrackWithAudio } from '../db/vaultDb';
+import {
+  getTrackAudioBlob,
+  saveTrackAudioBlob,
+  saveTracksMetadataBatch,
+} from '../db/vaultDb';
 import type { Track, TrackStatus, VibeTag } from '../types/track';
-import { analyzeAudioFile, cleanFileNameToTitle } from './audioUtils';
+import { cleanFileNameToTitle, generateFallbackPeaks } from './audioUtils';
 
 export interface LocalDemoDescriptor {
   relativePath: string;
@@ -48,9 +52,17 @@ function inferBpm(fileName: string): number | null {
   return Number.isNaN(parsed) ? null : parsed;
 }
 
+function buildRemoteUrl(relativePath: string): string {
+  const encoded = relativePath
+    .split('/')
+    .map((seg) => encodeURIComponent(seg))
+    .join('/');
+  return `./demos/${encoded}`;
+}
+
 export async function fetchLocalDemoManifest(): Promise<LocalDemoManifest | null> {
   try {
-    const res = await fetch('/api/local-demos');
+    const res = await fetch('./demos/manifest.json');
     if (!res.ok) return null;
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) return null;
@@ -60,13 +72,17 @@ export async function fetchLocalDemoManifest(): Promise<LocalDemoManifest | null
   }
 }
 
-export async function syncLocalDemosToVault(
-  existingTracks: Track[],
-  onProgress: (completed: number, total: number, currentTitle: string) => void
-): Promise<{ imported: number; skipped: number }> {
+/**
+ * Seeds all bundled unreleased demos from ./demos/manifest.json into IndexedDB metadata immediately
+ * so all 226 tracks appear instantaneously. Audio blobs stream & cache into IndexedDB on tap
+ * (or in bulk when the user triggers offline caching).
+ */
+export async function seedManifestTracksToVault(
+  existingTracks: Track[]
+): Promise<{ added: number; manifestCount: number }> {
   const manifest = await fetchLocalDemoManifest();
   if (!manifest || manifest.demos.length === 0) {
-    return { imported: 0, skipped: 0 };
+    return { added: 0, manifestCount: 0 };
   }
 
   const existingByFile = new Set(
@@ -80,62 +96,73 @@ export async function syncLocalDemosToVault(
   );
 
   if (pending.length === 0) {
-    return { imported: 0, skipped: manifest.demos.length };
+    return { added: 0, manifestCount: manifest.count };
   }
 
-  let imported = 0;
-  for (let i = 0; i < pending.length; i++) {
-    const item = pending[i];
+  const newTracks: Track[] = pending.map((item) => {
     const title = cleanFileNameToTitle(item.fileName);
-    onProgress(i, pending.length, title);
+    return {
+      id: crypto.randomUUID(),
+      title,
+      duration: 0,
+      bpm: inferBpm(item.fileName),
+      musicalKey: '',
+      vibeTag: inferVibeTag(item),
+      status: inferStatus(item),
+      georgeRating: null,
+      alexiRating: null,
+      combinedScore: null,
+      notes: [
+        {
+          id: crypto.randomUUID(),
+          text: `Source: ${item.root === 'vocals' ? 'Vocal Songs/Demos' : `Beats (Demos) / ${item.category}`}`,
+          timestampSec: null,
+          createdAt: Date.now(),
+        },
+      ],
+      waveformPeaks: generateFallbackPeaks(title),
+      fileName: item.fileName,
+      fileSize: item.size,
+      mimeType: item.mimeType,
+      remoteUrl: buildRemoteUrl(item.relativePath),
+      hasAudio: false,
+      createdAt: Math.round(item.mtimeMs) || Date.now(),
+    };
+  });
 
+  await saveTracksMetadataBatch(newTracks);
+  return { added: newTracks.length, manifestCount: manifest.count };
+}
+
+/**
+ * Downloads & caches all uncached remote audio blobs into IndexedDB for full airplane-mode playback.
+ */
+export async function cacheAllDemosOffline(
+  tracks: Track[],
+  onProgress: (completed: number, total: number, currentTitle: string) => void
+): Promise<number> {
+  const remoteTracks = tracks.filter((t) => Boolean(t.remoteUrl));
+  let cached = 0;
+
+  for (let i = 0; i < remoteTracks.length; i++) {
+    const track = remoteTracks[i];
+    onProgress(i, remoteTracks.length, track.title);
     try {
-      const fileRes = await fetch(
-        `/api/local-demos/file?path=${encodeURIComponent(item.relativePath)}`
-      );
-      if (!fileRes.ok) continue;
-
-      const blob = await fileRes.blob();
-      // Skip AudioContext waveform decoding during bulk 200+ track sync for speed & stability
-      const { duration, waveformPeaks } = await analyzeAudioFile(blob, title, false);
-
-      const track: Track = {
-        id: crypto.randomUUID(),
-        title,
-        duration,
-        bpm: inferBpm(item.fileName),
-        musicalKey: '',
-        vibeTag: inferVibeTag(item),
-        status: inferStatus(item),
-        georgeRating: null,
-        alexiRating: null,
-        combinedScore: null,
-        notes: [
-          {
-            id: crypto.randomUUID(),
-            text: `Source: ${item.root === 'vocals' ? 'Vocal Songs/Demos' : `Beats (Demos) / ${item.category}`}`,
-            timestampSec: null,
-            createdAt: Date.now(),
-          },
-        ],
-        waveformPeaks,
-        fileName: item.fileName,
-        fileSize: blob.size || item.size,
-        mimeType: item.mimeType,
-        hasAudio: true,
-        createdAt: Math.round(item.mtimeMs) || Date.now(),
-      };
-
-      await saveTrackWithAudio(track, blob);
-      imported++;
+      const existing = await getTrackAudioBlob(track.id);
+      if (existing) {
+        cached++;
+        continue;
+      }
+      const res = await fetch(track.remoteUrl!);
+      if (!res.ok) continue;
+      const blob = await res.blob();
+      await saveTrackAudioBlob(track.id, blob);
+      cached++;
     } catch {
-      // Continue syncing remaining demos if an individual file fails
+      // Continue caching remaining demos
     }
   }
 
-  onProgress(pending.length, pending.length, 'Done');
-  return {
-    imported,
-    skipped: manifest.demos.length - pending.length,
-  };
+  onProgress(remoteTracks.length, remoteTracks.length, 'Done');
+  return cached;
 }

@@ -62,6 +62,7 @@ export interface Track {
   fileName?: string;
   fileSize?: number;
   mimeType?: string;
+  remoteUrl?: string;
   hasAudio?: boolean;
   createdAt: number;
 }

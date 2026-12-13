@@ -22,8 +22,8 @@ import {
   type TrackStatus,
 } from './types/track';
 import {
-  fetchLocalDemoManifest,
-  syncLocalDemosToVault,
+  cacheAllDemosOffline,
+  seedManifestTracksToVault,
 } from './utils/localSync';
 import { createSampleDemos } from './utils/sampleDemos';
 
@@ -63,7 +63,10 @@ export function App() {
     syncStartedRef.current = true;
     setLocalSyncState((prev) => ({ ...prev, isSyncing: true }));
     try {
-      await syncLocalDemosToVault(currentTracks, (completed, total, currentTitle) => {
+      await seedManifestTracksToVault(currentTracks);
+      const seededTracks = await getAllTracks();
+      setTracks(seededTracks);
+      await cacheAllDemosOffline(seededTracks, (completed, total, currentTitle) => {
         setLocalSyncState((prev) => ({
           ...prev,
           isSyncing: completed < total,
@@ -71,9 +74,6 @@ export function App() {
           total,
           currentTitle,
         }));
-        if (completed > 0 && (completed % 10 === 0 || completed === total)) {
-          void getAllTracks().then((fresh) => setTracks(fresh));
-        }
       });
       const finalTracks = await getAllTracks();
       setTracks(finalTracks);
@@ -91,16 +91,16 @@ export function App() {
         setTracks(all);
         setIsHydrating(false);
 
-        const manifest = await fetchLocalDemoManifest();
-        if (cancelled || !manifest) return;
+        const { added, manifestCount } = await seedManifestTracksToVault(all);
+        if (cancelled) return;
         setLocalSyncState((prev) => ({
           ...prev,
-          availableCount: manifest.count,
+          availableCount: manifestCount,
         }));
 
-        // Automatically import all local unreleased demos when vault is empty
-        if (all.length === 0 && manifest.count > 0) {
-          await runLocalSync(all);
+        if (added > 0) {
+          const updated = await getAllTracks();
+          if (!cancelled) setTracks(updated);
         }
       })
       .finally(() => {
@@ -109,7 +109,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [runLocalSync]);
+  }, []);
 
   // Global combined ranking (used for CSV export and canonical ranks)
   const combinedRankedTracks = useMemo(() => {

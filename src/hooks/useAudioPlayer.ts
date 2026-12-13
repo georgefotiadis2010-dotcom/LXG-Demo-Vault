@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getTrackAudioBlob } from '../db/vaultDb';
+import { getTrackAudioBlob, saveTrackAudioBlob } from '../db/vaultDb';
 import type { Track } from '../types/track';
 
 export interface AudioPlayerState {
@@ -234,7 +234,15 @@ export function useAudioPlayer(
       activeTrackRef.current = track;
 
       try {
-        const blob = await getTrackAudioBlob(track.id);
+        let blob = await getTrackAudioBlob(track.id);
+        if (!blob && track.remoteUrl) {
+          const res = await fetch(track.remoteUrl);
+          if (res.ok) {
+            blob = await res.blob();
+            void saveTrackAudioBlob(track.id, blob).catch(() => {});
+          }
+        }
+
         if (!blob) {
           setState((prev) => ({
             ...prev,
