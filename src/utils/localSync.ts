@@ -1,4 +1,5 @@
 import {
+  deleteTracksBatch,
   getTrackAudioBlob,
   saveTrackAudioBlob,
   saveTracksMetadataBatch,
@@ -22,7 +23,7 @@ export interface LocalDemoManifest {
 }
 
 function inferVibeTag(item: LocalDemoDescriptor): VibeTag {
-  if (item.root === 'beats') {
+  if (item.root.startsWith('beats')) {
     return 'Beat Only';
   }
   const lower = `${item.category} ${item.fileName}`.toLowerCase();
@@ -79,14 +80,26 @@ export async function fetchLocalDemoManifest(): Promise<LocalDemoManifest | null
  */
 export async function seedManifestTracksToVault(
   existingTracks: Track[]
-): Promise<{ added: number; manifestCount: number }> {
+): Promise<{ added: number; removed: number; manifestCount: number }> {
   const manifest = await fetchLocalDemoManifest();
   if (!manifest || manifest.demos.length === 0) {
-    return { added: 0, manifestCount: 0 };
+    return { added: 0, removed: 0, manifestCount: 0 };
   }
 
+  const manifestUrls = new Set(manifest.demos.map((d) => buildRemoteUrl(d.relativePath)));
+
+  // Prune previously auto-seeded remote tracks that are no longer in the manifest
+  const toRemove = existingTracks
+    .filter((t) => Boolean(t.remoteUrl) && !manifestUrls.has(t.remoteUrl!))
+    .map((t) => t.id);
+
+  if (toRemove.length > 0) {
+    await deleteTracksBatch(toRemove);
+  }
+
+  const remaining = existingTracks.filter((t) => !toRemove.includes(t.id));
   const existingByFile = new Set(
-    existingTracks
+    remaining
       .map((t) => t.fileName?.toLowerCase())
       .filter((name): name is string => Boolean(name))
   );
@@ -96,7 +109,7 @@ export async function seedManifestTracksToVault(
   );
 
   if (pending.length === 0) {
-    return { added: 0, manifestCount: manifest.count };
+    return { added: 0, removed: toRemove.length, manifestCount: manifest.count };
   }
 
   const newTracks: Track[] = pending.map((item) => {
@@ -131,7 +144,7 @@ export async function seedManifestTracksToVault(
   });
 
   await saveTracksMetadataBatch(newTracks);
-  return { added: newTracks.length, manifestCount: manifest.count };
+  return { added: newTracks.length, removed: toRemove.length, manifestCount: manifest.count };
 }
 
 /**

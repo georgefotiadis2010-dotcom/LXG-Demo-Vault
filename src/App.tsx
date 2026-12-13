@@ -91,14 +91,14 @@ export function App() {
         setTracks(all);
         setIsHydrating(false);
 
-        const { added, manifestCount } = await seedManifestTracksToVault(all);
+        const { added, removed, manifestCount } = await seedManifestTracksToVault(all);
         if (cancelled) return;
         setLocalSyncState((prev) => ({
           ...prev,
           availableCount: manifestCount,
         }));
 
-        if (added > 0) {
+        if (added > 0 || removed > 0) {
           const updated = await getAllTracks();
           if (!cancelled) setTracks(updated);
         }

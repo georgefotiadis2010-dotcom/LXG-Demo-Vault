@@ -1,5 +1,5 @@
 {
-  "count": 226,
+  "count": 94,
   "demos": [
     {
       "relativePath": "vocals/3AM (Vocal Open Verse) (T).mp3",
@@ -39,7 +39,7 @@
     },
     {
       "relativePath": "beats/LAROI/Never Die (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Never Die (Demo).mp3",
       "category": "LAROI",
       "size": 3589909,
@@ -48,7 +48,7 @@
     },
     {
       "relativePath": "beats/LAROI/3AM (Demo) (T).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "3AM (Demo) (T).mp3",
       "category": "LAROI",
       "size": 4362298,
@@ -57,7 +57,7 @@
     },
     {
       "relativePath": "beats/LAROI/Blindside (Demo) (T).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Blindside (Demo) (T).mp3",
       "category": "LAROI",
       "size": 2035101,
@@ -84,7 +84,7 @@
     },
     {
       "relativePath": "beats/LAROI/Still Run (Demo 2).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Still Run (Demo 2).mp3",
       "category": "LAROI",
       "size": 5522746,
@@ -93,7 +93,7 @@
     },
     {
       "relativePath": "beats/LAROI/Still Run (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Still Run (Demo).mp3",
       "category": "LAROI",
       "size": 5523898,
@@ -111,7 +111,7 @@
     },
     {
       "relativePath": "beats/LAROI/Lord Please (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Lord Please (Demo).mp3",
       "category": "LAROI",
       "size": 5257210,
@@ -138,7 +138,7 @@
     },
     {
       "relativePath": "beats/LAROI/Remnants (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Remnants (Demo).mp3",
       "category": "LAROI",
       "size": 3480250,
@@ -192,7 +192,7 @@
     },
     {
       "relativePath": "beats/LAROI/Bleeding (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Bleeding (Demo).mp3",
       "category": "LAROI",
       "size": 4563130,
@@ -201,7 +201,7 @@
     },
     {
       "relativePath": "beats/LAROI/Broken Promise (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Broken Promise (Demo).mp3",
       "category": "LAROI",
       "size": 5863738,
@@ -210,7 +210,7 @@
     },
     {
       "relativePath": "beats/LAROI/Spritz (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Spritz (Demo).mp3",
       "category": "LAROI",
       "size": 5672506,
@@ -261,15 +261,6 @@
       "size": 5093626,
       "mtimeMs": 1792478182000,
       "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/168 bpm.m4a",
-      "root": "beats",
-      "fileName": "168 bpm.m4a",
-      "category": "Trap",
-      "size": 1804194,
-      "mtimeMs": 1791519606000,
-      "mimeType": "audio/mp4"
     },
     {
       "relativePath": "vocals/Start Again (Vocal Demo) YT.mp3",
@@ -336,7 +327,7 @@
     },
     {
       "relativePath": "beats/LAROI/Play Now (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Play Now (Demo).mp3",
       "category": "LAROI",
       "size": 3688338,
@@ -350,15 +341,6 @@
       "category": "Who is That (Didier)",
       "size": 3485837,
       "mtimeMs": 1790756495000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/Jam (Demo).mp3",
-      "root": "beats",
-      "fileName": "Jam (Demo).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 2975509,
-      "mtimeMs": 1790756371000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -479,30 +461,12 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/Indie Rock:Pop/Ripped Apart (Demo).mp3",
-      "root": "beats",
-      "fileName": "Ripped Apart (Demo).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 2070778,
-      "mtimeMs": 1788075060000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Tried (Demo Vocal).mp3",
       "root": "vocals",
       "fileName": "Tried (Demo Vocal).mp3",
       "category": "Vocal Demos",
       "size": 4194905,
       "mtimeMs": 1787912413000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Radio Detected (Demo).mp3",
-      "root": "beats",
-      "fileName": "Radio Detected (Demo).mp3",
-      "category": "Rock",
-      "size": 2193466,
-      "mtimeMs": 1787194588000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -551,15 +515,6 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/R&B:Chill/Trojan (Demo).mp3",
-      "root": "beats",
-      "fileName": "Trojan (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 1797178,
-      "mtimeMs": 1784865840000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Cracker (Vocal Demo).mp3",
       "root": "vocals",
       "fileName": "Cracker (Vocal Demo).mp3",
@@ -605,15 +560,6 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/Rock/Twilight (Demo).mp3",
-      "root": "beats",
-      "fileName": "Twilight (Demo).mp3",
-      "category": "Rock",
-      "size": 710266,
-      "mtimeMs": 1784024115000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Swag (Open Verse Demo).mp3",
       "root": "vocals",
       "fileName": "Swag (Open Verse Demo).mp3",
@@ -629,15 +575,6 @@
       "category": "Norway",
       "size": 6473972,
       "mtimeMs": 1783748121000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/On The Dance Floor (Demo).mp3",
-      "root": "beats",
-      "fileName": "On The Dance Floor (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 1297194,
-      "mtimeMs": 1783687191000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -659,15 +596,6 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/Indie Rock:Pop/Raider (Demo).mp3",
-      "root": "beats",
-      "fileName": "Raider (Demo).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 4503986,
-      "mtimeMs": 1783305155000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Swag (Demo Vocal).mp3",
       "root": "vocals",
       "fileName": "Swag (Demo Vocal).mp3",
@@ -683,15 +611,6 @@
       "category": "Norway",
       "size": 3887482,
       "mtimeMs": 1782967120000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/Shadows (Demo).mp3",
-      "root": "beats",
-      "fileName": "Shadows (Demo).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 2906554,
-      "mtimeMs": 1782962823000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -731,24 +650,6 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/Indie Rock:Pop/Bar Song (!nfiernosz).mp3",
-      "root": "beats",
-      "fileName": "Bar Song (!nfiernosz).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 7022758,
-      "mtimeMs": 1782434352000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Still Run (Demo).mp3",
-      "root": "beats",
-      "fileName": "Still Run (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 2036982,
-      "mtimeMs": 1782370308000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Upset (Demo Vocal Master).mp3",
       "root": "vocals",
       "fileName": "Upset (Demo Vocal Master).mp3",
@@ -776,57 +677,12 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/Indie Rock:Pop/Alive Again - 175 bpm [ prod. Chris K + Ryan Bevolo + Jordjii ].mp3",
-      "root": "beats",
-      "fileName": "Alive Again - 175 bpm [ prod. Chris K + Ryan Bevolo + Jordjii ].mp3",
-      "category": "Indie Rock:Pop",
-      "size": 8888698,
-      "mtimeMs": 1782013353000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Jigsaw (Demo Vocal Master).mp3",
       "root": "vocals",
       "fileName": "Jigsaw (Demo Vocal Master).mp3",
       "category": "Vocal Demos",
       "size": 9141990,
       "mtimeMs": 1781924348000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Jigsaw.mp3",
-      "root": "beats",
-      "fileName": "Jigsaw.mp3",
-      "category": "2 Tracks",
-      "size": 3524231,
-      "mtimeMs": 1781762044000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Again and Again (Demo).mp3",
-      "root": "beats",
-      "fileName": "Again and Again (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 2963597,
-      "mtimeMs": 1781753155000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Open Heart (Demo).mp3",
-      "root": "beats",
-      "fileName": "Open Heart (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 4486522,
-      "mtimeMs": 1781746958000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Stick Together (Demo).mp3",
-      "root": "beats",
-      "fileName": "Stick Together (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 1808698,
-      "mtimeMs": 1781679600000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -848,84 +704,12 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/Hip Hop/Laaazy (Demo).mp3",
-      "root": "beats",
-      "fileName": "Laaazy (Demo).mp3",
-      "category": "Hip Hop",
-      "size": 1404346,
-      "mtimeMs": 1781486576000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Grapevine (Demo).mp3",
-      "root": "beats",
-      "fileName": "Grapevine (Demo).mp3",
-      "category": "Hip Hop",
-      "size": 917269,
-      "mtimeMs": 1781471276000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Face Off (Demo).mp3",
-      "root": "beats",
-      "fileName": "Face Off (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 4840652,
-      "mtimeMs": 1781429924000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/After Dark (Demo Beat).mp3",
-      "root": "beats",
-      "fileName": "After Dark (Demo Beat).mp3",
-      "category": "R&B:Chill",
-      "size": 2542294,
-      "mtimeMs": 1781426382000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Missing U (Vocal Demo).mp3",
       "root": "vocals",
       "fileName": "Missing U (Vocal Demo).mp3",
       "category": "Vocal Demos",
       "size": 1537311,
       "mtimeMs": 1781254181000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Lonely Road - mgk and Jelly Roll (instrumental).mp3",
-      "root": "beats",
-      "fileName": "Lonely Road - mgk and Jelly Roll (instrumental).mp3",
-      "category": "2 Tracks",
-      "size": 2729427,
-      "mtimeMs": 1781248816000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Stargaze (Demo).mp3",
-      "root": "beats",
-      "fileName": "Stargaze (Demo).mp3",
-      "category": "Trap",
-      "size": 1367411,
-      "mtimeMs": 1780886103000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/Where Im at (Demo).mp3",
-      "root": "beats",
-      "fileName": "Where Im at (Demo).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 2836329,
-      "mtimeMs": 1780621767000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Crystal Blue (Demo).mp3",
-      "root": "beats",
-      "fileName": "Crystal Blue (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 4406183,
-      "mtimeMs": 1780535516000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -947,51 +731,6 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/2 Tracks/Before It Fades - 184 bpm [ prod. Chris K + O Soma ].mp3",
-      "root": "beats",
-      "fileName": "Before It Fades - 184 bpm [ prod. Chris K + O Soma ].mp3",
-      "category": "2 Tracks",
-      "size": 7149178,
-      "mtimeMs": 1778920778000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/The Kid LAROI - Always Do Instrumental (Mixed by me).mp3",
-      "root": "beats",
-      "fileName": "The Kid LAROI - Always Do Instrumental (Mixed by me).mp3",
-      "category": "2 Tracks",
-      "size": 2215517,
-      "mtimeMs": 1778825831000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/The Kid LAROI - ALWAYS DO instrumental (Re. prod by RusselL) (fix 808).mp3",
-      "root": "beats",
-      "fileName": "The Kid LAROI - ALWAYS DO instrumental (Re. prod by RusselL) (fix 808).mp3",
-      "category": "2 Tracks",
-      "size": 2338682,
-      "mtimeMs": 1778581434000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/The Kid LAROI - WEAKEST FEELING - Instrumental.mp3",
-      "root": "beats",
-      "fileName": "The Kid LAROI - WEAKEST FEELING - Instrumental.mp3",
-      "category": "2 Tracks",
-      "size": 2645087,
-      "mtimeMs": 1778580682000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] The Kid LAROI x Sample Type Beat 2026 - ME AND YOU.mp3",
-      "root": "beats",
-      "fileName": "[FREE] The Kid LAROI x Sample Type Beat 2026 - ME AND YOU.mp3",
-      "category": "2 Tracks",
-      "size": 1967028,
-      "mtimeMs": 1778314315000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/GIVE ME IT ALL (J51) (Demo).mp3",
       "root": "vocals",
       "fileName": "GIVE ME IT ALL (J51) (Demo).mp3",
@@ -1010,138 +749,12 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/2 Tracks/[FREE] Acoustic Guitar Type Beat Lie To Me.mp3",
-      "root": "beats",
-      "fileName": "[FREE] Acoustic Guitar Type Beat Lie To Me.mp3",
-      "category": "2 Tracks",
-      "size": 2965096,
-      "mtimeMs": 1778150658000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Cut Ties (Demo).mp3",
       "root": "vocals",
       "fileName": "Cut Ties (Demo).mp3",
       "category": "Vocal Demos",
       "size": 3510288,
       "mtimeMs": 1778051796000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] Pop Punk Rock Type Beat Cut Ties.mp3",
-      "root": "beats",
-      "fileName": "[FREE] Pop Punk Rock Type Beat Cut Ties.mp3",
-      "category": "2 Tracks",
-      "size": 2437704,
-      "mtimeMs": 1777775127000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Beans (Demo).mp3",
-      "root": "beats",
-      "fileName": "Beans (Demo).mp3",
-      "category": "Rock",
-      "size": 2912188,
-      "mtimeMs": 1777442505000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/(FREE) Post Malone x The Kid Laroi Type Beat - Time.mp3",
-      "root": "beats",
-      "fileName": "(FREE) Post Malone x The Kid Laroi Type Beat - Time.mp3",
-      "category": "2 Tracks",
-      "size": 2349041,
-      "mtimeMs": 1777435682000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] Punk Rock x MGK x My Chemical Romance Type Beat - I'm Not Okay.mp3",
-      "root": "beats",
-      "fileName": "[FREE] Punk Rock x MGK x My Chemical Romance Type Beat - I'm Not Okay.mp3",
-      "category": "2 Tracks",
-      "size": 2603876,
-      "mtimeMs": 1777351012000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Bronx Intro (My Version).mp3",
-      "root": "beats",
-      "fileName": "Bronx Intro (My Version).mp3",
-      "category": "Hip Hop",
-      "size": 3710908,
-      "mtimeMs": 1777175776000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Dirty Bronx Intro [7biC8fAvSno].mp3",
-      "root": "beats",
-      "fileName": "Dirty Bronx Intro [7biC8fAvSno].mp3",
-      "category": "2 Tracks",
-      "size": 3460833,
-      "mtimeMs": 1777168693000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/The Kid LAROI - WHERE DOES YOUR SPIRIT GO_ (Official Audio).mp3",
-      "root": "beats",
-      "fileName": "The Kid LAROI - WHERE DOES YOUR SPIRIT GO_ (Official Audio).mp3",
-      "category": "2 Tracks",
-      "size": 4867689,
-      "mtimeMs": 1777092847000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/Flowers (Demo).mp3",
-      "root": "beats",
-      "fileName": "Flowers (Demo).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 1697808,
-      "mtimeMs": 1777091150000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/hello hats.mp3",
-      "root": "beats",
-      "fileName": "hello hats.mp3",
-      "category": "2 Tracks",
-      "size": 428218,
-      "mtimeMs": 1776756210000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/bbbbbbas.mp3",
-      "root": "beats",
-      "fileName": "bbbbbbas.mp3",
-      "category": "2 Tracks",
-      "size": 433018,
-      "mtimeMs": 1776756188000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/GIVE ME IT ALL I Kid Laroi Type Beat I 155 Bpm I Cm.mp3",
-      "root": "beats",
-      "fileName": "GIVE ME IT ALL I Kid Laroi Type Beat I 155 Bpm I Cm.mp3",
-      "category": "2 Tracks",
-      "size": 3605582,
-      "mtimeMs": 1776568079000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] Drake Type Beat - Heartbreak Flows.mp3",
-      "root": "beats",
-      "fileName": "[FREE] Drake Type Beat - Heartbreak Flows.mp3",
-      "category": "2 Tracks",
-      "size": 4505946,
-      "mtimeMs": 1776418406000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/(FREE) Melodic Type Beat - HURT ME  Sad Type Beat  Rap Trap Beat Instrumental.mp3",
-      "root": "beats",
-      "fileName": "(FREE) Melodic Type Beat - HURT ME  Sad Type Beat  Rap Trap Beat Instrumental.mp3",
-      "category": "2 Tracks",
-      "size": 3465854,
-      "mtimeMs": 1776324116000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -1154,120 +767,12 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/2 Tracks/Neighborhood I Drake Type Beat I C min I 94 bpm (1).mp3",
-      "root": "beats",
-      "fileName": "Neighborhood I Drake Type Beat I C min I 94 bpm (1).mp3",
-      "category": "2 Tracks",
-      "size": 4413080,
-      "mtimeMs": 1776168380000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE FOR PROFIT] The Kid LAROI Type Beat - PILLOWTALK.mp3",
-      "root": "beats",
-      "fileName": "[FREE FOR PROFIT] The Kid LAROI Type Beat - PILLOWTALK.mp3",
-      "category": "2 Tracks",
-      "size": 2353815,
-      "mtimeMs": 1776154531000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Neighborhood I Drake Type Beat I C min I 94 bpm.mp3",
-      "root": "beats",
-      "fileName": "Neighborhood I Drake Type Beat I C min I 94 bpm.mp3",
-      "category": "2 Tracks",
-      "size": 4413080,
-      "mtimeMs": 1776130406000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/FREE THE KID LAROI Type Beat - DIE FOR YOU.mp3",
-      "root": "beats",
-      "fileName": "FREE THE KID LAROI Type Beat - DIE FOR YOU.mp3",
-      "category": "2 Tracks",
-      "size": 4736032,
-      "mtimeMs": 1776075177000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/I Guess It's Love - The Kid LAROI (INSTRUMENTAL) Remake by Kinoa Beats BEST VERSION.mp3",
-      "root": "beats",
-      "fileName": "I Guess It's Love - The Kid LAROI (INSTRUMENTAL) Remake by Kinoa Beats BEST VERSION.mp3",
-      "category": "2 Tracks",
-      "size": 2038841,
-      "mtimeMs": 1776074223000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/The Kid LAROI - Let Her Go (instrumental).mp3",
-      "root": "beats",
-      "fileName": "The Kid LAROI - Let Her Go (instrumental).mp3",
-      "category": "2 Tracks",
-      "size": 1674308,
-      "mtimeMs": 1776073660000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Going Home.mp3",
-      "root": "beats",
-      "fileName": "Going Home.mp3",
-      "category": "R&B:Chill",
-      "size": 3139140,
-      "mtimeMs": 1776065672000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Say Sorry (Demo).mp3",
       "root": "vocals",
       "fileName": "Say Sorry (Demo).mp3",
       "category": "Vocal Demos",
       "size": 1657684,
       "mtimeMs": 1775994376000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] The Kid LAROI x Sample Type Beat 2023 - Sorry.mp3",
-      "root": "beats",
-      "fileName": "[FREE] The Kid LAROI x Sample Type Beat 2023 - Sorry.mp3",
-      "category": "2 Tracks",
-      "size": 2912267,
-      "mtimeMs": 1775990185000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Teach Me How to Dougie.mp3",
-      "root": "beats",
-      "fileName": "Teach Me How to Dougie.mp3",
-      "category": "2 Tracks",
-      "size": 5701518,
-      "mtimeMs": 1775985503000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Soulja Boy - Crank That Now Watch Me You Crank That Soulja Boy (Lyrics)  Tiktok Song.mp3",
-      "root": "beats",
-      "fileName": "Soulja Boy - Crank That Now Watch Me You Crank That Soulja Boy (Lyrics)  Tiktok Song.mp3",
-      "category": "2 Tracks",
-      "size": 3608673,
-      "mtimeMs": 1775985495000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] Post Malone Type Beat - Still Waiting  Indie Pop Guitar Type Beat.mp3",
-      "root": "beats",
-      "fileName": "[FREE] Post Malone Type Beat - Still Waiting  Indie Pop Guitar Type Beat.mp3",
-      "category": "2 Tracks",
-      "size": 3938566,
-      "mtimeMs": 1775980611000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] The Kid LAROI x Sample Type Beat 2025 - SKYLINE.mp3",
-      "root": "beats",
-      "fileName": "[FREE] The Kid LAROI x Sample Type Beat 2025 - SKYLINE.mp3",
-      "category": "2 Tracks",
-      "size": 3706605,
-      "mtimeMs": 1775974772000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -1280,147 +785,12 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/2 Tracks/[FREE] POST MALONE x THE KID LAROI x POP GUITAR Type Beat - STAY.mp3",
-      "root": "beats",
-      "fileName": "[FREE] POST MALONE x THE KID LAROI x POP GUITAR Type Beat - STAY.mp3",
-      "category": "2 Tracks",
-      "size": 4325387,
-      "mtimeMs": 1775961151000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "vocals/Top Of the World (Mixed Vocal).mp3",
       "root": "vocals",
       "fileName": "Top Of the World (Mixed Vocal).mp3",
       "category": "Vocal Demos",
       "size": 469635,
       "mtimeMs": 1775873122000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE FOR PROFIT] The Kid LAROI Type Beat 2025 - Nostalgic  @JpBeatz.mp3",
-      "root": "beats",
-      "fileName": "[FREE FOR PROFIT] The Kid LAROI Type Beat 2025 - Nostalgic  @JpBeatz.mp3",
-      "category": "2 Tracks",
-      "size": 5034455,
-      "mtimeMs": 1775820535000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE FOR PROFIT] The Kid LAROI Type Beat 2026 - Temptations  @JpBeatz.mp3",
-      "root": "beats",
-      "fileName": "[FREE FOR PROFIT] The Kid LAROI Type Beat 2026 - Temptations  @JpBeatz.mp3",
-      "category": "2 Tracks",
-      "size": 2436260,
-      "mtimeMs": 1775792082000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE FOR PROFIT] The Kid Laroi x Juice WRLD, Pop Type Beat I Luv U.mp3",
-      "root": "beats",
-      "fileName": "[FREE FOR PROFIT] The Kid Laroi x Juice WRLD, Pop Type Beat I Luv U.mp3",
-      "category": "2 Tracks",
-      "size": 2559720,
-      "mtimeMs": 1775790101000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/[FREE] The Kid LAROI x Post Malone Type Beat - WHATEVER YOU LIKE.mp3",
-      "root": "beats",
-      "fileName": "[FREE] The Kid LAROI x Post Malone Type Beat - WHATEVER YOU LIKE.mp3",
-      "category": "2 Tracks",
-      "size": 4640737,
-      "mtimeMs": 1775737498000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Drex Carter x Kyle Beats Collective - When it's Over (audio).mp3",
-      "root": "beats",
-      "fileName": "Drex Carter x Kyle Beats Collective - When it's Over (audio).mp3",
-      "category": "2 Tracks",
-      "size": 1986764,
-      "mtimeMs": 1775715622000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/(rod wave, toosii) impastamusic - Daydream - 165 BPM - E Maj.mp3",
-      "root": "beats",
-      "fileName": "(rod wave, toosii) impastamusic - Daydream - 165 BPM - E Maj.mp3",
-      "category": "2 Tracks",
-      "size": 6356170,
-      "mtimeMs": 1775702196000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Fun/Be Patient (Announcer Demo).mp3",
-      "root": "beats",
-      "fileName": "Be Patient (Announcer Demo).mp3",
-      "category": "Fun",
-      "size": 2583045,
-      "mtimeMs": 1775690839000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/The Great Mr. Ray Clay (Public Address announcer for the Chicago Bulls).mp3",
-      "root": "beats",
-      "fileName": "The Great Mr. Ray Clay (Public Address announcer for the Chicago Bulls).mp3",
-      "category": "2 Tracks",
-      "size": 2564512,
-      "mtimeMs": 1775690324000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Fun/Be Patient (Demo).mp3",
-      "root": "beats",
-      "fileName": "Be Patient (Demo).mp3",
-      "category": "Fun",
-      "size": 2591196,
-      "mtimeMs": 1775651218000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Patient (D Min 155 BPM) @melbeats1.mp3",
-      "root": "beats",
-      "fileName": "Patient (D Min 155 BPM) @melbeats1.mp3",
-      "category": "2 Tracks",
-      "size": 6691584,
-      "mtimeMs": 1775606383000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/On A High (Demo).mp3",
-      "root": "beats",
-      "fileName": "On A High (Demo).mp3",
-      "category": "Trap",
-      "size": 3416247,
-      "mtimeMs": 1775541272000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Fun/Levitate (Demo).mp3",
-      "root": "beats",
-      "fileName": "Levitate (Demo).mp3",
-      "category": "Fun",
-      "size": 1517249,
-      "mtimeMs": 1775022812000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Monopoly (Demo).mp3",
-      "root": "beats",
-      "fileName": "Monopoly (Demo).mp3",
-      "category": "Hip Hop",
-      "size": 1665207,
-      "mtimeMs": 1774764550000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Fun/Yearbook (Demo).mp3",
-      "root": "beats",
-      "fileName": "Yearbook (Demo).mp3",
-      "category": "Fun",
-      "size": 3226911,
-      "mtimeMs": 1774557790000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -1434,65 +804,11 @@
     },
     {
       "relativePath": "beats/LAROI/Thought you lost me? (Demo).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Thought you lost me? (Demo).mp3",
       "category": "LAROI",
       "size": 5313364,
       "mtimeMs": 1773989744000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/I'm a Wreck (Demo).mp3",
-      "root": "beats",
-      "fileName": "I'm a Wreck (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 3073311,
-      "mtimeMs": 1773569781000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Missing U (Demo).mp3",
-      "root": "beats",
-      "fileName": "Missing U (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 2561102,
-      "mtimeMs": 1773386175000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Rearview In My Phone.mp3",
-      "root": "beats",
-      "fileName": "Rearview In My Phone.mp3",
-      "category": "2 Tracks",
-      "size": 4293459,
-      "mtimeMs": 1772683217000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Cold Hoodie Season (1).mp3",
-      "root": "beats",
-      "fileName": "Cold Hoodie Season (1).mp3",
-      "category": "2 Tracks",
-      "size": 3550069,
-      "mtimeMs": 1772683184000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Cold Hoodie Season.mp3",
-      "root": "beats",
-      "fileName": "Cold Hoodie Season.mp3",
-      "category": "2 Tracks",
-      "size": 4370022,
-      "mtimeMs": 1772683179000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Soft Replay.mp3",
-      "root": "beats",
-      "fileName": "Soft Replay.mp3",
-      "category": "2 Tracks",
-      "size": 2844347,
-      "mtimeMs": 1772673450000,
       "mimeType": "audio/mpeg"
     },
     {
@@ -1514,80 +830,8 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/Remakes:Other/Changes XXX (Drums).mp3",
-      "root": "beats",
-      "fileName": "Changes XXX (Drums).mp3",
-      "category": "Remakes:Other",
-      "size": 2931274,
-      "mtimeMs": 1772278929000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/EDM/5 am (Demo).mp3",
-      "root": "beats",
-      "fileName": "5 am (Demo).mp3",
-      "category": "EDM",
-      "size": 2426311,
-      "mtimeMs": 1772275120000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Look Back When (Demo).mp3",
-      "root": "beats",
-      "fileName": "Look Back When (Demo).mp3",
-      "category": "Trap",
-      "size": 3456998,
-      "mtimeMs": 1771999214000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/No where (Demo).mp3",
-      "root": "beats",
-      "fileName": "No where (Demo).mp3",
-      "category": "Trap",
-      "size": 4916511,
-      "mtimeMs": 1771829219000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Running Out Of Time.mp3",
-      "root": "beats",
-      "fileName": "Running Out Of Time.mp3",
-      "category": "Hip Hop",
-      "size": 1312240,
-      "mtimeMs": 1771721259000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/Where did you go? (2 Track).mp3",
-      "root": "beats",
-      "fileName": "Where did you go? (2 Track).mp3",
-      "category": "2 Tracks",
-      "size": 3887078,
-      "mtimeMs": 1771575387000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/It Starts Here (Demo).mp3",
-      "root": "beats",
-      "fileName": "It Starts Here (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 4288946,
-      "mtimeMs": 1771564582000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/8 Seconds Of Hell (Demo).mp3",
-      "root": "beats",
-      "fileName": "8 Seconds Of Hell (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 5176064,
-      "mtimeMs": 1771393825000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "beats/LAROI/Like Us (New).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Like Us (New).mp3",
       "category": "LAROI",
       "size": 6531506,
@@ -1595,444 +839,12 @@
       "mimeType": "audio/mpeg"
     },
     {
-      "relativePath": "beats/R&B:Chill/Y2K First.mp3",
-      "root": "beats",
-      "fileName": "Y2K First.mp3",
-      "category": "R&B:Chill",
-      "size": 1549223,
-      "mtimeMs": 1770106378000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/EDM/Look Out.mp3",
-      "root": "beats",
-      "fileName": "Look Out.mp3",
-      "category": "EDM",
-      "size": 1470856,
-      "mtimeMs": 1768564268000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Plan B (Demo) Unfinished.mp3",
-      "root": "beats",
-      "fileName": "Plan B (Demo) Unfinished.mp3",
-      "category": "Rock",
-      "size": 1613798,
-      "mtimeMs": 1767181302000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Remakes:Other/Expiration Date (Make Pop Music).mp3",
-      "root": "beats",
-      "fileName": "Expiration Date (Make Pop Music).mp3",
-      "category": "Remakes:Other",
-      "size": 2100302,
-      "mtimeMs": 1766896388000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Headlights (Demo).mp3",
-      "root": "beats",
-      "fileName": "Headlights (Demo).mp3",
-      "category": "R&B:Chill",
-      "size": 2318477,
-      "mtimeMs": 1766364439000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/EDM/Strange Life (Demo).mp3",
-      "root": "beats",
-      "fileName": "Strange Life (Demo).mp3",
-      "category": "EDM",
-      "size": 1873351,
-      "mtimeMs": 1766214022000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Remakes:Other/i-cant-stop-dming-152-bpm.mp3",
-      "root": "beats",
-      "fileName": "i-cant-stop-dming-152-bpm.mp3",
-      "category": "Remakes:Other",
-      "size": 2654098,
-      "mtimeMs": 1765677965000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Atomic (full).mp3",
-      "root": "beats",
-      "fileName": "Atomic (full).mp3",
-      "category": "Hip Hop",
-      "size": 4129076,
-      "mtimeMs": 1765672023000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Kode Red (Demo).mp3",
-      "root": "beats",
-      "fileName": "Kode Red (Demo).mp3",
-      "category": "Trap",
-      "size": 2963597,
-      "mtimeMs": 1765626816000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/care for u (demo).mp3",
-      "root": "beats",
-      "fileName": "care for u (demo).mp3",
-      "category": "Hip Hop",
-      "size": 2836956,
-      "mtimeMs": 1765416664000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/blue skies (demo).mp3",
-      "root": "beats",
-      "fileName": "blue skies (demo).mp3",
-      "category": "Indie Rock:Pop",
-      "size": 4689560,
-      "mtimeMs": 1765349150000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Far Away.mp3",
-      "root": "beats",
-      "fileName": "Far Away.mp3",
-      "category": "Trap",
-      "size": 4067009,
-      "mtimeMs": 1764310568000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/wtbeaut.mp3",
-      "root": "beats",
-      "fileName": "wtbeaut.mp3",
-      "category": "R&B:Chill",
-      "size": 3013752,
-      "mtimeMs": 1763968526000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Heavens Above.mp3",
-      "root": "beats",
-      "fileName": "Heavens Above.mp3",
-      "category": "Rock",
-      "size": 6691704,
-      "mtimeMs": 1763345074000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/Sydey.mp3",
-      "root": "beats",
-      "fileName": "Sydey.mp3",
-      "category": "Indie Rock:Pop",
-      "size": 5096443,
-      "mtimeMs": 1762297393000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Falling For You.mp3",
-      "root": "beats",
-      "fileName": "Falling For You.mp3",
-      "category": "Hip Hop",
-      "size": 3393050,
-      "mtimeMs": 1762126607000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Missed Shot.mp3",
-      "root": "beats",
-      "fileName": "Missed Shot.mp3",
-      "category": "Hip Hop",
-      "size": 1647026,
-      "mtimeMs": 1762126272000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Thee Rap beat.mp3",
-      "root": "beats",
-      "fileName": "Thee Rap beat.mp3",
-      "category": "Hip Hop",
-      "size": 2305311,
-      "mtimeMs": 1761732324000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Punk (No Melody).mp3",
-      "root": "beats",
-      "fileName": "Punk (No Melody).mp3",
-      "category": "Rock",
-      "size": 4013093,
-      "mtimeMs": 1761524738000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Punk (Melody).mp3",
-      "root": "beats",
-      "fileName": "Punk (Melody).mp3",
-      "category": "Rock",
-      "size": 4013093,
-      "mtimeMs": 1761524586000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Prestige (Demo).mp3",
-      "root": "beats",
-      "fileName": "Prestige (Demo).mp3",
-      "category": "Hip Hop",
-      "size": 2816893,
-      "mtimeMs": 1761030211000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Fun/phonk.mp3",
-      "root": "beats",
-      "fileName": "phonk.mp3",
-      "category": "Fun",
-      "size": 1152998,
-      "mtimeMs": 1760049112000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Droplets (Beat Demo).mp3",
-      "root": "beats",
-      "fileName": "Droplets (Beat Demo).mp3",
-      "category": "Trap",
-      "size": 5031241,
-      "mtimeMs": 1759975456000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Remakes:Other/Not Like Us Remake.mp3",
-      "root": "beats",
-      "fileName": "Not Like Us Remake.mp3",
-      "category": "Remakes:Other",
-      "size": 6502667,
-      "mtimeMs": 1759737465000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Left Behind (Mastered).mp3",
-      "root": "beats",
-      "fileName": "Left Behind (Mastered).mp3",
-      "category": "Rock",
-      "size": 7084586,
-      "mtimeMs": 1759721483000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/drivers seat.mp3",
-      "root": "beats",
-      "fileName": "drivers seat.mp3",
-      "category": "R&B:Chill",
-      "size": 1383711,
-      "mtimeMs": 1759226055000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Mariachi.mp3",
-      "root": "beats",
-      "fileName": "Mariachi.mp3",
-      "category": "Rock",
-      "size": 2561102,
-      "mtimeMs": 1758950503000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/You don't need.wav",
-      "root": "beats",
-      "fileName": "You don't need.wav",
-      "category": "Hip Hop",
-      "size": 22088530,
-      "mtimeMs": 1758501485000,
-      "mimeType": "audio/wav"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/I Believe.mp3",
-      "root": "beats",
-      "fileName": "I Believe.mp3",
-      "category": "Indie Rock:Pop",
-      "size": 4097102,
-      "mtimeMs": 1758261856000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Money on me full (130 bpm, Emin).mp3",
-      "root": "beats",
-      "fileName": "Money on me full (130 bpm, Emin).mp3",
-      "category": "Trap",
-      "size": 3546023,
-      "mtimeMs": 1757301252000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/47% Ready.mp3",
-      "root": "beats",
-      "fileName": "47% Ready.mp3",
-      "category": "Indie Rock:Pop",
-      "size": 2634454,
-      "mtimeMs": 1756965308000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/Boss Fight.mp3",
-      "root": "beats",
-      "fileName": "Boss Fight.mp3",
-      "category": "Rock",
-      "size": 2510947,
-      "mtimeMs": 1756882511000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/My Town Now (New).mp3",
-      "root": "beats",
-      "fileName": "My Town Now (New).mp3",
-      "category": "Hip Hop",
-      "size": 3584893,
-      "mtimeMs": 1756809756000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/will you fogrget me? (new).mp3",
-      "root": "beats",
-      "fileName": "will you fogrget me? (new).mp3",
-      "category": "R&B:Chill",
-      "size": 6329631,
-      "mtimeMs": 1755834380000,
-      "mimeType": "audio/mpeg"
-    },
-    {
       "relativePath": "beats/LAROI/Switch up (New Version).mp3",
-      "root": "beats",
+      "root": "beats/LAROI",
       "fileName": "Switch up (New Version).mp3",
       "category": "LAROI",
       "size": 3191176,
       "mtimeMs": 1755742270000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Melodies/guitar-melody-chill-melody-loop_120bpm.wav",
-      "root": "beats",
-      "fileName": "guitar-melody-chill-melody-loop_120bpm.wav",
-      "category": "Melodies",
-      "size": 1471834,
-      "mtimeMs": 1755341175000,
-      "mimeType": "audio/wav"
-    },
-    {
-      "relativePath": "beats/Hip Hop/killed it.mp3",
-      "root": "beats",
-      "fileName": "killed it.mp3",
-      "category": "Hip Hop",
-      "size": 3905259,
-      "mtimeMs": 1755235998000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Rock/machine gun.mp3",
-      "root": "beats",
-      "fileName": "machine gun.mp3",
-      "category": "Rock",
-      "size": 1558000,
-      "mtimeMs": 1755150976000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/mj beat.mp3",
-      "root": "beats",
-      "fileName": "mj beat.mp3",
-      "category": "Hip Hop",
-      "size": 1418820,
-      "mtimeMs": 1755140575000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Almost finished full beat.mp3",
-      "root": "beats",
-      "fileName": "Almost finished full beat.mp3",
-      "category": "Trap",
-      "size": 3191176,
-      "mtimeMs": 1754534065000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/It's a Mystery.mp3",
-      "root": "beats",
-      "fileName": "It's a Mystery.mp3",
-      "category": "Indie Rock:Pop",
-      "size": 4071398,
-      "mtimeMs": 1750754972000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/2 Tracks/billionstars-alright-126bpm-bm-mp3.mp3",
-      "root": "beats",
-      "fileName": "billionstars-alright-126bpm-bm-mp3.mp3",
-      "category": "2 Tracks",
-      "size": 5335249,
-      "mtimeMs": 1746427378000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Spinzy.mp3",
-      "root": "beats",
-      "fileName": "Spinzy.mp3",
-      "category": "R&B:Chill",
-      "size": 5127790,
-      "mtimeMs": 1741562278000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/Eminem Type Beat Fire.wav",
-      "root": "beats",
-      "fileName": "Eminem Type Beat Fire.wav",
-      "category": "Hip Hop",
-      "size": 32768104,
-      "mtimeMs": 1740548846000,
-      "mimeType": "audio/wav"
-    },
-    {
-      "relativePath": "beats/Indie Rock:Pop/Water.mp3",
-      "root": "beats",
-      "fileName": "Water.mp3",
-      "category": "Indie Rock:Pop",
-      "size": 2213151,
-      "mtimeMs": 1739956898000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Hip Hop/monitour FLStudio.mp3",
-      "root": "beats",
-      "fileName": "monitour FLStudio.mp3",
-      "category": "Hip Hop",
-      "size": 1676492,
-      "mtimeMs": 1739570673000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Fun/Colombii.mp3",
-      "root": "beats",
-      "fileName": "Colombii.mp3",
-      "category": "Fun",
-      "size": 2935385,
-      "mtimeMs": 1737158644000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/R&B:Chill/Leaving Home (not finished yet).mp3",
-      "root": "beats",
-      "fileName": "Leaving Home (not finished yet).mp3",
-      "category": "R&B:Chill",
-      "size": 5123401,
-      "mtimeMs": 1737023537000,
-      "mimeType": "audio/mpeg"
-    },
-    {
-      "relativePath": "beats/Trap/Elemental.mp3",
-      "root": "beats",
-      "fileName": "Elemental.mp3",
-      "category": "Trap",
-      "size": 3045726,
-      "mtimeMs": 1736554162000,
       "mimeType": "audio/mpeg"
     }
   ]

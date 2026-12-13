@@ -157,6 +157,19 @@ export async function deleteTrack(id: string): Promise<void> {
   await txDone(tx);
 }
 
+export async function deleteTracksBatch(ids: string[]): Promise<void> {
+  if (ids.length === 0) return;
+  const db = await openVaultDB();
+  const tx = db.transaction([STORE_TRACKS, STORE_AUDIO], 'readwrite');
+  const trackStore = tx.objectStore(STORE_TRACKS);
+  const audioStore = tx.objectStore(STORE_AUDIO);
+  for (const id of ids) {
+    trackStore.delete(id);
+    audioStore.delete(id);
+  }
+  await txDone(tx);
+}
+
 export async function clearVault(): Promise<void> {
   const db = await openVaultDB();
   const tx = db.transaction([STORE_TRACKS, STORE_AUDIO], 'readwrite');
