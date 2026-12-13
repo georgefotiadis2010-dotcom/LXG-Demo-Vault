@@ -4,7 +4,7 @@ import {
   saveTrackAudioBlob,
   saveTracksMetadataBatch,
 } from '../db/vaultDb';
-import type { Track, TrackStatus, VibeTag } from '../types/track';
+import type { Track, TrackStatus, TrackType, VibeTag } from '../types/track';
 import { cleanFileNameToTitle, generateFallbackPeaks } from './audioUtils';
 
 export interface LocalDemoDescriptor {
@@ -20,6 +20,10 @@ export interface LocalDemoDescriptor {
 export interface LocalDemoManifest {
   count: number;
   demos: LocalDemoDescriptor[];
+}
+
+function inferTrackType(item: LocalDemoDescriptor): TrackType {
+  return item.root.startsWith('beats') ? 'Beat' : 'Vocal';
 }
 
 function inferVibeTag(item: LocalDemoDescriptor): VibeTag {
@@ -86,11 +90,13 @@ export async function seedManifestTracksToVault(
     return { added: 0, removed: 0, manifestCount: 0 };
   }
 
-  const manifestUrls = new Set(manifest.demos.map((d) => buildRemoteUrl(d.relativePath)));
+  const manifestByUrl = new Map(
+    manifest.demos.map((d) => [buildRemoteUrl(d.relativePath), d])
+  );
 
   // Prune previously auto-seeded remote tracks that are no longer in the manifest
   const toRemove = existingTracks
-    .filter((t) => Boolean(t.remoteUrl) && !manifestUrls.has(t.remoteUrl!))
+    .filter((t) => Boolean(t.remoteUrl) && !manifestByUrl.has(t.remoteUrl!))
     .map((t) => t.id);
 
   if (toRemove.length > 0) {
@@ -98,6 +104,24 @@ export async function seedManifestTracksToVault(
   }
 
   const remaining = existingTracks.filter((t) => !toRemove.includes(t.id));
+
+  // Backfill trackType ('Vocal' | 'Beat') on already-seeded tracks if missing
+  const toBackfill: Track[] = [];
+  for (const track of remaining) {
+    if (!track.trackType) {
+      const descriptor = track.remoteUrl ? manifestByUrl.get(track.remoteUrl) : undefined;
+      const inferredType: TrackType = descriptor
+        ? inferTrackType(descriptor)
+        : track.vibeTag === 'Beat Only'
+        ? 'Beat'
+        : 'Vocal';
+      toBackfill.push({ ...track, trackType: inferredType });
+    }
+  }
+  if (toBackfill.length > 0) {
+    await saveTracksMetadataBatch(toBackfill);
+  }
+
   const existingByFile = new Set(
     remaining
       .map((t) => t.fileName?.toLowerCase())
@@ -109,7 +133,11 @@ export async function seedManifestTracksToVault(
   );
 
   if (pending.length === 0) {
-    return { added: 0, removed: toRemove.length, manifestCount: manifest.count };
+    return {
+      added: 0,
+      removed: toRemove.length + toBackfill.length,
+      manifestCount: manifest.count,
+    };
   }
 
   const newTracks: Track[] = pending.map((item) => {
@@ -120,6 +148,7 @@ export async function seedManifestTracksToVault(
       duration: 0,
       bpm: inferBpm(item.fileName),
       musicalKey: '',
+      trackType: inferTrackType(item),
       vibeTag: inferVibeTag(item),
       status: inferStatus(item),
       georgeRating: null,

@@ -20,6 +20,7 @@ import {
   type SortMode,
   type Track,
   type TrackStatus,
+  type TrackType,
 } from './types/track';
 import {
   cacheAllDemosOffline,
@@ -49,6 +50,7 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<AppTab>('vault');
   const [sortMode, setSortMode] = useState<SortMode>('combined');
+  const [typeFilter, setTypeFilter] = useState<TrackType | 'All'>('All');
   const [statusFilter, setStatusFilter] = useState<TrackStatus | 'All'>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sheetTrackId, setSheetTrackId] = useState<string | null>(null);
@@ -124,6 +126,8 @@ export function App() {
   const visibleTracks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const filtered = tracks.filter((t) => {
+      const resolvedType = t.trackType ?? (t.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal');
+      if (typeFilter !== 'All' && resolvedType !== typeFilter) return false;
       if (statusFilter !== 'All' && t.status !== statusFilter) return false;
       if (!q) return true;
       const inNotes = t.notes.some((n) => n.text.toLowerCase().includes(q));
@@ -131,6 +135,7 @@ export function App() {
         t.title.toLowerCase().includes(q) ||
         t.musicalKey.toLowerCase().includes(q) ||
         t.vibeTag.toLowerCase().includes(q) ||
+        resolvedType.toLowerCase().includes(q) ||
         t.status.toLowerCase().includes(q) ||
         inNotes
       );
@@ -151,7 +156,7 @@ export function App() {
       }
       return b.createdAt - a.createdAt;
     });
-  }, [tracks, statusFilter, searchQuery, sortMode]);
+  }, [tracks, typeFilter, statusFilter, searchQuery, sortMode]);
 
   const queue = visibleTracks.length > 0 ? visibleTracks : combinedRankedTracks;
 
@@ -297,6 +302,7 @@ export function App() {
             rankedTracks={visibleTracks}
             totalCount={tracks.length}
             sortMode={sortMode}
+            typeFilter={typeFilter}
             statusFilter={statusFilter}
             searchQuery={searchQuery}
             activeTrackId={player.activeTrackId}
@@ -304,6 +310,7 @@ export function App() {
             isSeedingSamples={isSeedingSamples}
             localSyncState={localSyncState}
             onSortChange={setSortMode}
+            onTypeFilterChange={setTypeFilter}
             onStatusFilterChange={setStatusFilter}
             onSearchChange={setSearchQuery}
             onOpenSheet={(track) => setSheetTrackId(track.id)}

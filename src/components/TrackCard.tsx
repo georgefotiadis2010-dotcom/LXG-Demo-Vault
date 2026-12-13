@@ -22,6 +22,8 @@ export function TrackCard({
 }: TrackCardProps) {
   const isTop3 = rank <= 3 && track.combinedScore !== null;
   const isRankOne = rank === 1 && track.combinedScore !== null;
+  const resolvedType =
+    track.trackType ?? (track.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal');
 
   return (
     <article
@@ -90,7 +92,16 @@ export function TrackCard({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#8E8E98]">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-[#8E8E98]">
+            <span
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold tracking-wide ${
+                resolvedType === 'Beat'
+                  ? 'border-[#C8963E]/40 bg-[#C8963E]/15 text-[#E3B766]'
+                  : 'border-[#B81D24]/40 bg-[#B81D24]/15 text-[#F2A3A7]'
+              }`}
+            >
+              {resolvedType}
+            </span>
             <StatusBadge status={track.status} compact />
             <span className="font-mono-tabular">
               {track.bpm ? `${track.bpm} BPM` : '— BPM'}

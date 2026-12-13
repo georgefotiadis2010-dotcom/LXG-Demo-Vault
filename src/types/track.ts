@@ -1,3 +1,5 @@
+export type TrackType = 'Vocal' | 'Beat';
+
 export type VibeTag =
   | 'Melodic Pop-Rap'
   | 'Dark/Aggressive'
@@ -52,6 +54,7 @@ export interface Track {
   duration: number; // seconds
   bpm: number | null;
   musicalKey: string;
+  trackType?: TrackType;
   vibeTag: VibeTag;
   status: TrackStatus;
   georgeRating: number | null; // 0.0 - 10.0 in 0.5 increments

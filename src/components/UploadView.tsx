@@ -112,6 +112,7 @@ export function UploadView({
           duration: item.duration,
           bpm: parsedBpm && !Number.isNaN(parsedBpm) ? parsedBpm : null,
           musicalKey: item.musicalKey,
+          trackType: item.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal',
           vibeTag: item.vibeTag,
           status: item.status,
           georgeRating: null,

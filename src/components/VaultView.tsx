@@ -5,6 +5,7 @@ import {
   type SortMode,
   type Track,
   type TrackStatus,
+  type TrackType,
 } from '../types/track';
 import { TrackCard } from './TrackCard';
 
@@ -12,6 +13,7 @@ interface VaultViewProps {
   rankedTracks: Track[];
   totalCount: number;
   sortMode: SortMode;
+  typeFilter: TrackType | 'All';
   statusFilter: TrackStatus | 'All';
   searchQuery: string;
   activeTrackId: string | null;
@@ -25,6 +27,7 @@ interface VaultViewProps {
     currentTitle: string;
   };
   onSortChange: (mode: SortMode) => void;
+  onTypeFilterChange: (type: TrackType | 'All') => void;
   onStatusFilterChange: (status: TrackStatus | 'All') => void;
   onSearchChange: (q: string) => void;
   onOpenSheet: (track: Track) => void;
@@ -45,6 +48,7 @@ export function VaultView({
   rankedTracks,
   totalCount,
   sortMode,
+  typeFilter,
   statusFilter,
   searchQuery,
   activeTrackId,
@@ -52,6 +56,7 @@ export function VaultView({
   isSeedingSamples,
   localSyncState,
   onSortChange,
+  onTypeFilterChange,
   onStatusFilterChange,
   onSearchChange,
   onOpenSheet,
@@ -153,8 +158,30 @@ export function VaultView({
             })}
           </div>
 
-          {/* Status Filter Chips */}
+          {/* Type + Status Filter Chips */}
           <div className="no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto">
+            {(['All', 'Vocal', 'Beat'] as const).map((t) => {
+              const active = typeFilter === t;
+              return (
+                <button
+                  key={`type-${t}`}
+                  type="button"
+                  onClick={() => onTypeFilterChange(t)}
+                  className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    active
+                      ? t === 'Beat'
+                        ? 'bg-[#C8963E]/25 text-[#E3B766] border border-[#C8963E]/60'
+                        : t === 'Vocal'
+                        ? 'bg-[#B81D24]/25 text-[#F2A3A7] border border-[#B81D24]/60'
+                        : 'bg-[#F3EFE6]/15 text-[#F3EFE6] border border-[#F3EFE6]/35'
+                      : 'bg-transparent text-[#8E8E98] border border-[#F3EFE6]/[0.06] hover:text-[#F3EFE6]'
+                  }`}
+                >
+                  {t === 'All' ? 'All Types' : t === 'Vocal' ? 'Vocals' : 'Beats'}
+                </button>
+              );
+            })}
+            <span className="mx-0.5 h-3.5 w-px shrink-0 bg-[#F3EFE6]/10" aria-hidden="true" />
             {(['All', ...TRACK_STATUSES] as const).map((status) => {
               const active = statusFilter === status;
               return (
@@ -276,6 +303,7 @@ export function VaultView({
             <button
               type="button"
               onClick={() => {
+                onTypeFilterChange('All');
                 onStatusFilterChange('All');
                 onSearchChange('');
               }}

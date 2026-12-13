@@ -24,6 +24,7 @@ import {
   type Track,
   type TrackNote,
   type TrackStatus,
+  type TrackType,
   type VibeTag,
 } from '../types/track';
 import { formatDuration, formatScore } from '../utils/audioUtils';
@@ -353,9 +354,20 @@ export function NowPlayingSheet({
 
               <div className="relative flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8E8E98]">
-                    {track.vibeTag}
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold tracking-wide ${
+                        (track.trackType ?? (track.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal')) === 'Beat'
+                          ? 'border-[#C8963E]/40 bg-[#C8963E]/15 text-[#E3B766]'
+                          : 'border-[#B81D24]/40 bg-[#B81D24]/15 text-[#F2A3A7]'
+                      }`}
+                    >
+                      {track.trackType ?? (track.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal')}
+                    </span>
+                    <p className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8E8E98]">
+                      {track.vibeTag}
+                    </p>
+                  </div>
                   <h1
                     id={titleId}
                     className="mt-1 text-2xl font-bold leading-tight tracking-tight text-[#F3EFE6]"
@@ -529,7 +541,24 @@ export function NowPlayingSheet({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] text-[#8E8E98]">Type</label>
+                    <select
+                      value={track.trackType ?? (track.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal')}
+                      onChange={(e) =>
+                        void onUpdateTrack({
+                          ...track,
+                          trackType: e.target.value as TrackType,
+                        })
+                      }
+                      className="mt-1 w-full rounded-xl border border-[#F3EFE6]/12 bg-[#0D0D0F] px-3 py-2 text-sm text-[#F3EFE6] focus:border-[#B81D24] focus:outline-none"
+                    >
+                      <option value="Vocal">Vocal</option>
+                      <option value="Beat">Beat</option>
+                    </select>
+                  </div>
+
                   <div>
                     <label className="block text-[11px] text-[#8E8E98]">Vibe Tag</label>
                     <select

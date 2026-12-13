@@ -31,6 +31,7 @@ export function exportTracksToCsv(rankedTracks: Track[]): void {
   const headers = [
     'Rank',
     'Title',
+    'Type',
     'Combined Score',
     'George Rating',
     'Alexi Rating',
@@ -54,6 +55,7 @@ export function exportTracksToCsv(rankedTracks: Track[]): void {
     return [
       idx + 1,
       track.title,
+      track.trackType ?? (track.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal'),
       track.combinedScore !== null ? track.combinedScore.toFixed(2) : '',
       track.georgeRating !== null ? track.georgeRating.toFixed(1) : '',
       track.alexiRating !== null ? track.alexiRating.toFixed(1) : '',
