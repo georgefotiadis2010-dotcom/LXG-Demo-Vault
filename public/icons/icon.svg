@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0D0D0F" />
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="#17171B" stroke="#2A2A32" stroke-width="4" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#B81D24" stroke-width="18" />
+  <circle cx="256" cy="256" r="118" fill="#B81D24" fill-opacity="0.14" />
+  <!-- Kinetic audio vault bars -->
+  <rect x="164" y="226" width="22" height="60" rx="11" fill="#F3EFE6" />
+  <rect x="204" y="180" width="22" height="152" rx="11" fill="#F3EFE6" />
+  <rect x="245" y="146" width="22" height="220" rx="11" fill="#B81D24" />
+  <rect x="286" y="192" width="22" height="128" rx="11" fill="#F3EFE6" />
+  <rect x="326" y="232" width="22" height="48" rx="11" fill="#C8963E" />
+</svg>
