@@ -1,4 +1,12 @@
-import { CheckCircle2, FileAudio, FolderUp, Trash2, UploadCloud } from 'lucide-react';
+import {
+  CheckCircle2,
+  ChevronsUpDown,
+  FileAudio,
+  FolderUp,
+  Music2,
+  Trash2,
+  UploadCloud,
+} from 'lucide-react';
 import { useRef, useState } from 'react';
 import {
   MUSICAL_KEYS,
@@ -133,7 +141,9 @@ export function UploadView({
       await onImportTracks(batch);
       const count = batch.length;
       setStaged([]);
-      setSuccessBanner(`Imported ${count} ${count === 1 ? 'demo' : 'demos'} into IndexedDB.`);
+      setSuccessBanner(
+        `Added ${count} ${count === 1 ? 'demo' : 'demos'} to your Vault.`
+      );
     } finally {
       setIsImporting(false);
       setImportProgress(0);
@@ -141,7 +151,9 @@ export function UploadView({
   };
 
   const updateStagedItem = (id: string, patch: Partial<StagedFile>) => {
-    setStaged((prev) => prev.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+    setStaged((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...patch } : item))
+    );
   };
 
   const removeStagedItem = (id: string) => {
@@ -149,156 +161,207 @@ export function UploadView({
   };
 
   return (
-    <div className="flex flex-col pb-44">
-      <header className="sticky top-0 z-20 border-b border-[#F3EFE6]/[0.06] bg-[#0D0D0F]/92 px-4 pb-3 pt-2 backdrop-blur-xl safe-top">
-        <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8E8E98]">
-          BATCH INGEST · INDEXEDDB
-        </span>
-        <h1 className="mt-0.5 text-[22px] font-bold tracking-tight text-[#F3EFE6]">
-          Upload Demos
-        </h1>
+    <div className="flex flex-col pb-8">
+      {/* Apple Music Large Title Header */}
+      <header className="sticky top-0 z-20 am-glass-heavy am-hairline-b px-4 pt-3 pb-3 safe-top sm:px-6 md:pt-5">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--am-text-secondary)]">
+              Local Library · IndexedDB
+            </p>
+            <h1 className="am-large-title mt-0.5 text-white">Add to Vault</h1>
+          </div>
+          {staged.length > 0 && (
+            <span className="tabular-nums rounded-full bg-[#FA243C]/15 px-2.5 py-1 text-xs font-semibold text-[#FA243C]">
+              {staged.length} queued
+            </span>
+          )}
+        </div>
       </header>
 
-      <main className="space-y-4 px-4 pt-4">
+      <div className="space-y-6 px-4 pt-5 sm:px-6">
+        {/* Success Banner */}
         {successBanner && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#5B7A6A]/50 bg-[#5B7A6A]/18 px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#9BC2AE]" aria-hidden="true" />
-              <span className="text-sm font-medium text-[#F3EFE6]">{successBanner}</span>
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#30D158]/30 bg-[#1C1C1E] px-4 py-3.5 shadow-lg">
+            <div className="flex items-center gap-3">
+              <CheckCircle2
+                className="h-5 w-5 shrink-0 text-[#30D158]"
+                aria-hidden="true"
+              />
+              <span className="text-[14px] font-medium text-white">
+                {successBanner}
+              </span>
             </div>
             <button
               type="button"
               onClick={onCompleteNavigateVault}
-              className="shrink-0 rounded-xl bg-[#F3EFE6] px-3 py-1.5 text-xs font-bold text-[#0D0D0F]"
+              className="am-press shrink-0 rounded-full bg-[#FA243C] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#FF375F]"
             >
-              Open Vault
+              Open Library
             </button>
           </div>
         )}
 
-        {/* Batch Defaults */}
-        <section className="rounded-2xl border border-[#F3EFE6]/[0.07] bg-[#17171B] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8E8E98]">
-            Batch Defaults (Applied to New Files)
-          </p>
-          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-            <div>
-              <label htmlFor="default-vibe" className="block text-[11px] text-[#8E8E98]">
-                Vibe Tag
-              </label>
-              <select
-                id="default-vibe"
-                value={defaultVibe}
-                onChange={(e) => setDefaultVibe(e.target.value as VibeTag)}
-                className="mt-1 w-full rounded-xl border border-[#F3EFE6]/12 bg-[#0D0D0F] px-3 py-2 text-xs font-medium text-[#F3EFE6] focus:border-[#B81D24] focus:outline-none"
-              >
-                {VIBE_TAGS.map((v) => (
-                  <option key={v} value={v}>
-                    {v}
-                  </option>
-                ))}
-              </select>
+        {/* Drag-and-Drop Zone */}
+        <section aria-label="Audio file dropzone">
+          <div
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={handleDrop}
+            className={`am-spring relative flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-10 text-center backdrop-blur-xl ${
+              isDragging
+                ? 'scale-[0.99] border-[#FA243C] bg-[#FA243C]/12'
+                : 'border-white/[0.16] bg-[#1C1C1E]/75 hover:border-white/[0.28]'
+            }`}
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac"
+              onChange={(e) => {
+                if (e.target.files) {
+                  void ingestFiles(e.target.files);
+                  e.target.value = '';
+                }
+              }}
+              className="sr-only"
+            />
+
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FA243C]/15 text-[#FA243C] ring-1 ring-[#FA243C]/30">
+              {isAnalyzing ? (
+                <Music2 className="h-7 w-7 animate-pulse" aria-hidden="true" />
+              ) : (
+                <UploadCloud className="h-7 w-7" aria-hidden="true" />
+              )}
             </div>
-            <div>
-              <label htmlFor="default-status" className="block text-[11px] text-[#8E8E98]">
-                Status
-              </label>
-              <select
-                id="default-status"
-                value={defaultStatus}
-                onChange={(e) => setDefaultStatus(e.target.value as TrackStatus)}
-                className="mt-1 w-full rounded-xl border border-[#F3EFE6]/12 bg-[#0D0D0F] px-3 py-2 text-xs font-medium text-[#F3EFE6] focus:border-[#B81D24] focus:outline-none"
-              >
-                {TRACK_STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
+
+            <h2 className="am-headline mt-4 text-white">
+              {isAnalyzing
+                ? 'Analyzing Audio & Waveforms…'
+                : 'Drop Audio Files or Browse'}
+            </h2>
+            <p className="mt-1.5 max-w-[34ch] text-[13px] leading-relaxed text-[var(--am-text-secondary)]">
+              Multi-select <span className="font-medium text-white">MP3</span>,{' '}
+              <span className="font-medium text-white">WAV</span>, or{' '}
+              <span className="font-medium text-white">M4A</span> from Files or
+              Finder. Titles, durations &amp; BPMs auto-fill.
+            </p>
+
+            <button
+              type="button"
+              disabled={isAnalyzing}
+              onClick={() => fileInputRef.current?.click()}
+              className="am-press mt-5 inline-flex items-center gap-2 rounded-full bg-[#FA243C] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_20px_rgba(250,36,60,0.35)] transition-colors hover:bg-[#FF375F] disabled:opacity-50"
+            >
+              <FolderUp className="h-4 w-4" aria-hidden="true" />
+              Select Audio Files
+            </button>
           </div>
         </section>
 
-        {/* Dropzone & iOS Multi-Select Picker */}
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={handleDrop}
-          className={`relative flex flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-9 text-center transition-all ${
-            isDragging
-              ? 'border-[#B81D24] bg-[#B81D24]/12 scale-[0.99]'
-              : 'border-[#F3EFE6]/14 bg-[#17171B] hover:border-[#F3EFE6]/28'
-          }`}
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac"
-            onChange={(e) => {
-              if (e.target.files) {
-                void ingestFiles(e.target.files);
-                e.target.value = '';
-              }
-            }}
-            className="sr-only"
-          />
-
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#B81D24]/15 text-[#B81D24] ring-1 ring-[#B81D24]/30">
-            <UploadCloud className="h-7 w-7" aria-hidden="true" />
-          </div>
-
-          <h2 className="mt-4 text-base font-bold text-[#F3EFE6]">
-            {isAnalyzing ? 'Reading audio & waveforms...' : 'Drop audio files or browse'}
+        {/* Batch Defaults — iOS/macOS Grouped Inset List */}
+        <section>
+          <h2 className="px-4 pb-1.5 text-[12px] font-semibold uppercase tracking-[0.05em] text-[var(--am-text-secondary)]">
+            Import Defaults
           </h2>
-          <p className="mt-1.5 max-w-[30ch] text-xs leading-relaxed text-[#8E8E98]">
-            Multi-select <strong className="text-[#F3EFE6]">.mp3</strong>,{' '}
-            <strong className="text-[#F3EFE6]">.wav</strong>, or{' '}
-            <strong className="text-[#F3EFE6]">.m4a</strong> from iOS Files or desktop.
-            Titles &amp; durations auto-fill.
-          </p>
+          <div className="overflow-hidden rounded-2xl bg-[#1C1C1E] ring-1 ring-white/[0.06]">
+            {/* Row 1: Vibe Tag */}
+            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-4 py-3">
+              <label
+                htmlFor="default-vibe"
+                className="text-[15px] font-normal text-white"
+              >
+                Vibe Tag
+              </label>
+              <div className="relative flex items-center">
+                <select
+                  id="default-vibe"
+                  value={defaultVibe}
+                  onChange={(e) => setDefaultVibe(e.target.value as VibeTag)}
+                  className="appearance-none bg-transparent pr-6 text-right text-[15px] font-medium text-[var(--am-text-secondary)] focus:text-white focus:outline-none"
+                >
+                  {VIBE_TAGS.map((v) => (
+                    <option key={v} value={v} className="bg-[#1C1C1E] text-white">
+                      {v}
+                    </option>
+                  ))}
+                </select>
+                <ChevronsUpDown
+                  className="pointer-events-none absolute right-0 h-4 w-4 text-[var(--am-text-tertiary)]"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
 
-          <button
-            type="button"
-            disabled={isAnalyzing}
-            onClick={() => fileInputRef.current?.click()}
-            className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-[#F3EFE6] px-5 py-3 text-sm font-bold text-[#0D0D0F] transition-transform active:scale-95 disabled:opacity-50"
-          >
-            <FolderUp className="h-4 w-4" aria-hidden="true" />
-            Select Audio Files
-          </button>
-        </div>
+            {/* Row 2: Initial Status */}
+            <div className="flex items-center justify-between gap-4 px-4 py-3">
+              <label
+                htmlFor="default-status"
+                className="text-[15px] font-normal text-white"
+              >
+                Initial Status
+              </label>
+              <div className="relative flex items-center">
+                <select
+                  id="default-status"
+                  value={defaultStatus}
+                  onChange={(e) =>
+                    setDefaultStatus(e.target.value as TrackStatus)
+                  }
+                  className="appearance-none bg-transparent pr-6 text-right text-[15px] font-medium text-[var(--am-text-secondary)] focus:text-white focus:outline-none"
+                >
+                  {TRACK_STATUSES.map((s) => (
+                    <option key={s} value={s} className="bg-[#1C1C1E] text-white">
+                      {s}
+                    </option>
+                  ))}
+                </select>
+                <ChevronsUpDown
+                  className="pointer-events-none absolute right-0 h-4 w-4 text-[var(--am-text-tertiary)]"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+          </div>
+          <p className="px-4 pt-1.5 text-[12px] text-[var(--am-text-tertiary)]">
+            Applied automatically to newly added files below.
+          </p>
+        </section>
 
         {/* Staged Queue */}
         {staged.length > 0 && (
           <section className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8E8E98]">
+            <div className="flex items-center justify-between px-4">
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[var(--am-text-secondary)]">
                 Ready to Import ({staged.length})
               </h2>
               <button
                 type="button"
                 onClick={() => setStaged([])}
-                className="text-xs font-medium text-[#8E8E98] hover:text-[#E87A80]"
+                className="text-[13px] font-medium text-[#FA243C] transition-colors hover:text-[#FF375F]"
               >
-                Clear Queue
+                Clear All
               </button>
             </div>
 
-            <div className="space-y-2.5">
-              {staged.map((item) => (
+            <div className="overflow-hidden rounded-2xl bg-[#1C1C1E] ring-1 ring-white/[0.06]">
+              {staged.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#F3EFE6]/[0.08] bg-[#17171B] p-3.5"
+                  className={
+                    idx > 0 ? 'border-t border-white/[0.08] p-4' : 'p-4'
+                  }
                 >
-                  <div className="flex items-start gap-2.5">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0D0D0F] text-[#C8963E]">
-                      <FileAudio className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2C2C2E] text-[#FA243C]">
+                      <FileAudio className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <div className="min-w-0 flex-1 space-y-2">
+
+                    <div className="min-w-0 flex-1 space-y-2.5">
                       <div className="flex items-center gap-2">
                         <input
                           type="text"
@@ -307,21 +370,21 @@ export function UploadView({
                             updateStagedItem(item.id, { title: e.target.value })
                           }
                           aria-label="Demo title"
-                          className="min-w-0 flex-1 rounded-lg border border-[#F3EFE6]/10 bg-[#0D0D0F] px-2.5 py-1.5 text-sm font-semibold text-[#F3EFE6] focus:border-[#B81D24] focus:outline-none"
+                          className="min-w-0 flex-1 rounded-lg bg-[#2C2C2E]/80 px-3 py-1.5 text-[15px] font-semibold text-white placeholder:text-white/30 focus:bg-[#2C2C2E] focus:ring-1 focus:ring-[#FA243C] focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => removeStagedItem(item.id)}
                           aria-label={`Remove ${item.title}`}
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8E8E98] hover:bg-[#0D0D0F] hover:text-[#E87A80]"
+                          className="am-press flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--am-text-secondary)] transition-colors hover:bg-white/[0.08] hover:text-[#FA243C]"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono-tabular text-[#8E8E98]">
+                      <div className="tabular-nums flex flex-wrap items-center gap-2 text-[12px] text-[var(--am-text-secondary)]">
                         <span>{formatDuration(item.duration)}</span>
-                        <span>·</span>
+                        <span className="text-white/25">·</span>
                         <span>{formatBytes(item.file.size)}</span>
                       </div>
 
@@ -334,18 +397,24 @@ export function UploadView({
                             updateStagedItem(item.id, { bpm: e.target.value })
                           }
                           aria-label="BPM"
-                          className="rounded-lg border border-[#F3EFE6]/10 bg-[#0D0D0F] px-2 py-1.5 font-mono-tabular text-xs text-[#F3EFE6] placeholder-[#8E8E98]/60 focus:border-[#B81D24] focus:outline-none"
+                          className="tabular-nums rounded-lg bg-[#2C2C2E]/80 px-2.5 py-1.5 text-xs font-medium text-white placeholder:text-white/35 focus:bg-[#2C2C2E] focus:ring-1 focus:ring-[#FA243C] focus:outline-none"
                         />
                         <select
                           value={item.musicalKey}
                           onChange={(e) =>
-                            updateStagedItem(item.id, { musicalKey: e.target.value })
+                            updateStagedItem(item.id, {
+                              musicalKey: e.target.value,
+                            })
                           }
                           aria-label="Musical Key"
-                          className="rounded-lg border border-[#F3EFE6]/10 bg-[#0D0D0F] px-2 py-1.5 text-xs text-[#F3EFE6] focus:border-[#B81D24] focus:outline-none"
+                          className="rounded-lg bg-[#2C2C2E]/80 px-2.5 py-1.5 text-xs font-medium text-white focus:bg-[#2C2C2E] focus:ring-1 focus:ring-[#FA243C] focus:outline-none"
                         >
                           {MUSICAL_KEYS.map((k) => (
-                            <option key={k || 'none'} value={k}>
+                            <option
+                              key={k || 'none'}
+                              value={k}
+                              className="bg-[#1C1C1E] text-white"
+                            >
                               {k || 'Key'}
                             </option>
                           ))}
@@ -358,10 +427,14 @@ export function UploadView({
                             })
                           }
                           aria-label="Status"
-                          className="rounded-lg border border-[#F3EFE6]/10 bg-[#0D0D0F] px-2 py-1.5 text-xs text-[#F3EFE6] focus:border-[#B81D24] focus:outline-none"
+                          className="rounded-lg bg-[#2C2C2E]/80 px-2.5 py-1.5 text-xs font-medium text-white focus:bg-[#2C2C2E] focus:ring-1 focus:ring-[#FA243C] focus:outline-none"
                         >
                           {TRACK_STATUSES.map((s) => (
-                            <option key={s} value={s}>
+                            <option
+                              key={s}
+                              value={s}
+                              className="bg-[#1C1C1E] text-white"
+                            >
                               {s}
                             </option>
                           ))}
@@ -377,15 +450,15 @@ export function UploadView({
               type="button"
               onClick={() => void handleCommitImport()}
               disabled={isImporting}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#B81D24] px-5 py-4 text-sm font-bold text-[#F3EFE6] shadow-[0_10px_28px_rgba(184,29,36,0.4)] transition-transform active:scale-[0.98] disabled:opacity-60"
+              className="am-press flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FA243C] px-5 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_28px_rgba(250,36,60,0.35)] transition-colors hover:bg-[#FF375F] disabled:opacity-60"
             >
               {isImporting
-                ? `Saving to Vault (${importProgress}%)...`
-                : `Import ${staged.length} ${staged.length === 1 ? 'Demo' : 'Demos'} to Vault`}
+                ? `Adding to Vault (${importProgress}%)…`
+                : `Add ${staged.length} ${staged.length === 1 ? 'Demo' : 'Demos'} to Vault`}
             </button>
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

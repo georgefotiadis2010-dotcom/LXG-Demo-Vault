@@ -1,7 +1,8 @@
 import {
   AlertTriangle,
+  CheckCircle2,
+  ChevronRight,
   Database,
-  Download,
   FileJson,
   FileSpreadsheet,
   HardDrive,
@@ -58,7 +59,9 @@ export function ExportView({
   }, [tracks.length]);
 
   const ratedCount = tracks.filter((t) => t.combinedScore !== null).length;
-  const releaseReadyCount = tracks.filter((t) => t.status === 'Release Ready').length;
+  const releaseReadyCount = tracks.filter(
+    (t) => t.status === 'Release Ready'
+  ).length;
   const topScore = rankedTracks[0]?.combinedScore ?? null;
   const totalAudioBytes = tracks.reduce((acc, t) => acc + (t.fileSize ?? 0), 0);
 
@@ -84,142 +87,170 @@ export function ExportView({
   };
 
   return (
-    <div className="flex flex-col pb-44">
-      <header className="sticky top-0 z-20 border-b border-[#F3EFE6]/[0.06] bg-[#0D0D0F]/92 px-4 pb-3 pt-2 backdrop-blur-xl safe-top">
-        <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8E8E98]">
-          PORTABILITY &amp; ARCHIVE
-        </span>
-        <h1 className="mt-0.5 text-[22px] font-bold tracking-tight text-[#F3EFE6]">
-          Export &amp; Backup
-        </h1>
+    <div className="flex flex-col pb-8">
+      {/* Apple Music Large Title Header */}
+      <header className="sticky top-0 z-20 am-glass-heavy am-hairline-b px-4 pt-3 pb-3 safe-top sm:px-6 md:pt-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--am-text-secondary)]">
+          Portability &amp; Archive
+        </p>
+        <h1 className="am-large-title mt-0.5 text-white">Export &amp; Sync</h1>
       </header>
 
-      <main className="space-y-4 px-4 pt-4">
+      <div className="space-y-6 px-4 pt-5 sm:px-6">
+        {/* Feedback Banner */}
         {feedback && (
           <div
-            className={`rounded-2xl border px-4 py-3 text-sm font-medium ${
+            className={`flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-[14px] font-medium ${
               feedback.type === 'success'
-                ? 'border-[#5B7A6A]/50 bg-[#5B7A6A]/18 text-[#F3EFE6]'
-                : 'border-[#B81D24]/50 bg-[#B81D24]/18 text-[#F3EFE6]'
+                ? 'border-[#30D158]/30 bg-[#1C1C1E] text-white'
+                : 'border-[#FA243C]/40 bg-[#FA243C]/12 text-white'
             }`}
           >
-            {feedback.message}
+            {feedback.type === 'success' ? (
+              <CheckCircle2
+                className="h-5 w-5 shrink-0 text-[#30D158]"
+                aria-hidden="true"
+              />
+            ) : (
+              <AlertTriangle
+                className="h-5 w-5 shrink-0 text-[#FA243C]"
+                aria-hidden="true"
+              />
+            )}
+            <span>{feedback.message}</span>
           </div>
         )}
 
-        {/* Vault Telemetry */}
-        <section className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-2xl border border-[#F3EFE6]/[0.07] bg-[#17171B] p-4">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8E8E98]">
-              Total Demos
-            </span>
-            <p className="mt-1 font-mono-tabular text-2xl font-bold text-[#F3EFE6]">
-              {tracks.length}
-            </p>
-            <p className="mt-0.5 text-[11px] text-[#8E8E98]">
-              {ratedCount} rated
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-[#F3EFE6]/[0.07] bg-[#17171B] p-4">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8E8E98]">
-              Top Score
-            </span>
-            <p className="mt-1 font-mono-tabular text-2xl font-bold text-[#C8963E]">
-              {formatScore(topScore)}
-            </p>
-            <p className="mt-0.5 text-[11px] text-[#9BC2AE]">
-              {releaseReadyCount} Release Ready
-            </p>
-          </div>
-
-          <div className="col-span-2 flex items-center justify-between rounded-2xl border border-[#F3EFE6]/[0.07] bg-[#17171B] px-4 py-3.5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0D0D0F] text-[#8E8E98]">
-                <HardDrive className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#F3EFE6]">
-                  Local IndexedDB Audio Storage
-                </p>
-                <p className="font-mono-tabular text-[11px] text-[#8E8E98]">
-                  {formatBytes(storageUsage?.used || totalAudioBytes)} stored offline
-                  {storageUsage?.quota
-                    ? ` · ${formatBytes(storageUsage.quota)} device quota`
-                    : ''}
-                </p>
-              </div>
-            </div>
-            <Database className="h-4 w-4 text-[#5B7A6A]" aria-hidden="true" />
-          </div>
-        </section>
-
-        {/* Export Actions */}
-        <section className="space-y-2.5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8E8E98]">
-            One-Tap Exports
+        {/* Vault Overview */}
+        <section>
+          <h2 className="px-4 pb-1.5 text-[12px] font-semibold uppercase tracking-[0.05em] text-[var(--am-text-secondary)]">
+            Vault Overview
           </h2>
-
-          <button
-            type="button"
-            disabled={tracks.length === 0}
-            onClick={() => {
-              exportTracksToCsv(rankedTracks);
-              setFeedback({
-                type: 'success',
-                message: 'Exported ranked leaderboard to CSV (Google Sheets ready).',
-              });
-            }}
-            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#F3EFE6]/10 bg-[#17171B] p-4 text-left transition-all hover:border-[#5B7A6A]/60 active:scale-[0.985] disabled:opacity-45"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#5B7A6A]/20 text-[#9BC2AE]">
-                <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-[#F3EFE6]">
-                  Export CSV for Google Sheets
-                </p>
-                <p className="text-xs text-[#8E8E98]">
-                  Rankings, G/A ratings, BPM, key, status &amp; notes
-                </p>
-              </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-[#1C1C1E] p-4 ring-1 ring-white/[0.06]">
+              <span className="text-[12px] font-medium text-[var(--am-text-secondary)]">
+                Total Demos
+              </span>
+              <p className="tabular-nums mt-1 text-[28px] font-bold tracking-tight text-white">
+                {tracks.length}
+              </p>
+              <p className="mt-0.5 text-[12px] text-[var(--am-text-tertiary)]">
+                {ratedCount} rated
+              </p>
             </div>
-            <Download className="h-4 w-4 shrink-0 text-[#8E8E98]" aria-hidden="true" />
-          </button>
 
-          <button
-            type="button"
-            disabled={tracks.length === 0}
-            onClick={() => {
-              exportTracksToJson(tracks);
-              setFeedback({
-                type: 'success',
-                message: 'Downloaded full JSON metadata backup.',
-              });
-            }}
-            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#F3EFE6]/10 bg-[#17171B] p-4 text-left transition-all hover:border-[#C8963E]/60 active:scale-[0.985] disabled:opacity-45"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C8963E]/18 text-[#E3B766]">
-                <FileJson className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-[#F3EFE6]">
-                  Download JSON Backup
-                </p>
-                <p className="text-xs text-[#8E8E98]">
-                  Full ratings, notes &amp; metadata snapshot
-                </p>
-              </div>
+            <div className="rounded-2xl bg-[#1C1C1E] p-4 ring-1 ring-white/[0.06]">
+              <span className="text-[12px] font-medium text-[var(--am-text-secondary)]">
+                Top Score
+              </span>
+              <p className="tabular-nums mt-1 text-[28px] font-bold tracking-tight text-[#FFD60A]">
+                {formatScore(topScore)}
+              </p>
+              <p className="mt-0.5 text-[12px] text-[#30D158]">
+                {releaseReadyCount} Release Ready
+              </p>
             </div>
-            <Download className="h-4 w-4 shrink-0 text-[#8E8E98]" aria-hidden="true" />
-          </button>
+
+            <div className="col-span-2 flex items-center justify-between rounded-2xl bg-[#1C1C1E] px-4 py-3.5 ring-1 ring-white/[0.06]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2C2C2E] text-[var(--am-text-secondary)]">
+                  <HardDrive className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[14px] font-semibold text-white">
+                    Local IndexedDB Audio Storage
+                  </p>
+                  <p className="tabular-nums text-[12px] text-[var(--am-text-secondary)]">
+                    {formatBytes(storageUsage?.used || totalAudioBytes)} stored
+                    offline
+                    {storageUsage?.quota
+                      ? ` · ${formatBytes(storageUsage.quota)} device quota`
+                      : ''}
+                  </p>
+                </div>
+              </div>
+              <Database
+                className="h-4 w-4 shrink-0 text-[#30D158]"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
         </section>
 
-        {/* Restore Backup */}
-        <section className="space-y-2.5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8E8E98]">
+        {/* Export Actions — Grouped Inset Card */}
+        <section>
+          <h2 className="px-4 pb-1.5 text-[12px] font-semibold uppercase tracking-[0.05em] text-[var(--am-text-secondary)]">
+            Export
+          </h2>
+          <div className="overflow-hidden rounded-2xl bg-[#1C1C1E] ring-1 ring-white/[0.06]">
+            <button
+              type="button"
+              disabled={tracks.length === 0}
+              onClick={() => {
+                exportTracksToCsv(rankedTracks);
+                setFeedback({
+                  type: 'success',
+                  message:
+                    'Exported ranked leaderboard to CSV (Google Sheets ready).',
+                });
+              }}
+              className="flex w-full items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5 text-left transition-colors hover:bg-white/[0.04] active:bg-white/[0.08] disabled:pointer-events-none disabled:opacity-40"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#30D158]/20 text-[#30D158]">
+                  <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[15px] font-medium text-white">
+                    Export CSV for Google Sheets
+                  </p>
+                  <p className="text-[12px] text-[var(--am-text-secondary)]">
+                    Rankings, G/A ratings, BPM, key, status &amp; notes
+                  </p>
+                </div>
+              </div>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-[var(--am-text-tertiary)]"
+                aria-hidden="true"
+              />
+            </button>
+
+            <button
+              type="button"
+              disabled={tracks.length === 0}
+              onClick={() => {
+                exportTracksToJson(tracks);
+                setFeedback({
+                  type: 'success',
+                  message: 'Downloaded full JSON metadata backup.',
+                });
+              }}
+              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.04] active:bg-white/[0.08] disabled:pointer-events-none disabled:opacity-40"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF9F0A]/20 text-[#FF9F0A]">
+                  <FileJson className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[15px] font-medium text-white">
+                    Download JSON Backup
+                  </p>
+                  <p className="text-[12px] text-[var(--am-text-secondary)]">
+                    Full ratings, notes &amp; metadata snapshot
+                  </p>
+                </div>
+              </div>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-[var(--am-text-tertiary)]"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </section>
+
+        {/* Restore & Sync — Grouped Inset Card */}
+        <section>
+          <h2 className="px-4 pb-1.5 text-[12px] font-semibold uppercase tracking-[0.05em] text-[var(--am-text-secondary)]">
             Restore &amp; Sync
           </h2>
 
@@ -237,42 +268,50 @@ export function ExportView({
             className="sr-only"
           />
 
-          <button
-            type="button"
-            onClick={() => restoreInputRef.current?.click()}
-            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#F3EFE6]/10 bg-[#17171B] p-4 text-left transition-all hover:border-[#F3EFE6]/25 active:scale-[0.985]"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0D0D0F] text-[#F3EFE6]">
-                <Upload className="h-5 w-5" aria-hidden="true" />
+          <div className="overflow-hidden rounded-2xl bg-[#1C1C1E] ring-1 ring-white/[0.06]">
+            <button
+              type="button"
+              onClick={() => restoreInputRef.current?.click()}
+              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.04] active:bg-white/[0.08]"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0A84FF]/20 text-[#0A84FF]">
+                  <Upload className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[15px] font-medium text-white">
+                    Restore JSON Metadata Backup
+                  </p>
+                  <p className="text-[12px] text-[var(--am-text-secondary)]">
+                    Merges ratings &amp; notes into matching tracks
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-bold text-[#F3EFE6]">
-                  Restore JSON Metadata Backup
-                </p>
-                <p className="text-xs text-[#8E8E98]">
-                  Merges ratings &amp; notes into matching tracks
-                </p>
-              </div>
-            </div>
-          </button>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-[var(--am-text-tertiary)]"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </section>
 
-        {/* Danger Zone */}
-        <section className="pt-2">
-          <button
-            type="button"
-            disabled={tracks.length === 0}
-            onClick={() => confirmDialogRef.current?.showModal()}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#B81D24]/30 bg-[#B81D24]/10 py-3.5 text-xs font-semibold text-[#E87A80] transition-colors hover:bg-[#B81D24]/20 disabled:opacity-35"
-          >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
-            Wipe All Local Vault Data
-          </button>
+        {/* Danger Zone — iOS Grouped Destructive Row */}
+        <section className="pt-1">
+          <div className="overflow-hidden rounded-2xl bg-[#1C1C1E] ring-1 ring-white/[0.06]">
+            <button
+              type="button"
+              disabled={tracks.length === 0}
+              onClick={() => confirmDialogRef.current?.showModal()}
+              className="flex w-full items-center justify-center gap-2 px-4 py-3.5 text-[15px] font-medium text-[#FA243C] transition-colors hover:bg-[#FA243C]/10 active:bg-[#FA243C]/15 disabled:pointer-events-none disabled:opacity-35"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              Wipe All Local Vault Data
+            </button>
+          </div>
         </section>
-      </main>
+      </div>
 
-      {/* Native <dialog> Confirmation */}
+      {/* Native <dialog> Apple-style Alert */}
       <dialog
         ref={confirmDialogRef}
         aria-labelledby={confirmTitleId}
@@ -292,30 +331,39 @@ export function ExportView({
         }}
         className="confirm-dialog"
       >
-        <div className="w-full max-w-sm rounded-3xl border border-[#F3EFE6]/12 bg-[#17171B] p-5 shadow-2xl">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#B81D24]/20 text-[#B81D24]">
-            <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+        <div className="w-full max-w-[320px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#1C1C1E]/95 text-center shadow-2xl backdrop-blur-2xl">
+          <div className="px-5 pt-5 pb-4">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FA243C]/15 text-[#FA243C]">
+              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h1
+              id={confirmTitleId}
+              className="mt-3 text-[17px] font-semibold text-white"
+            >
+              Wipe LXG Demo Vault?
+            </h1>
+            <p className="mt-1 text-[13px] leading-relaxed text-[var(--am-text-secondary)]">
+              This permanently deletes all {tracks.length} demos, audio blobs,
+              ratings, and notes stored on this device. Export a JSON backup
+              first if needed.
+            </p>
           </div>
-          <h1 id={confirmTitleId} className="mt-4 text-lg font-bold text-[#F3EFE6]">
-            Wipe LXG Demo Vault?
-          </h1>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#8E8E98]">
-            This permanently deletes all {tracks.length} demos, audio blobs, ratings,
-            and notes stored on this device. Export a JSON backup first if needed.
-          </p>
-          <form method="dialog" className="mt-5 flex justify-end gap-2">
+          <form
+            method="dialog"
+            className="grid grid-cols-2 border-t border-white/[0.1]"
+          >
             <button
               value="cancel"
               autoFocus
-              className="rounded-xl border border-[#F3EFE6]/12 bg-[#0D0D0F] px-4 py-2.5 text-xs font-semibold text-[#F3EFE6]"
+              className="border-r border-white/[0.1] py-3 text-[15px] font-medium text-white/80 transition-colors hover:bg-white/[0.06]"
             >
               Cancel
             </button>
             <button
               value="wipe"
-              className="rounded-xl bg-[#B81D24] px-4 py-2.5 text-xs font-bold text-[#F3EFE6]"
+              className="py-3 text-[15px] font-semibold text-[#FA243C] transition-colors hover:bg-[#FA243C]/10"
             >
-              Wipe Everything
+              Wipe All
             </button>
           </form>
         </div>

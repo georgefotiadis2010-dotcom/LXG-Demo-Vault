@@ -1,5 +1,5 @@
 import { Disc3, FolderSync, Plus, Search, Sparkles, X } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo } from 'react';
 import {
   TRACK_STATUSES,
   type SortMode,
@@ -7,7 +7,8 @@ import {
   type TrackStatus,
   type TrackType,
 } from '../types/track';
-import { TrackCard } from './TrackCard';
+import { formatScore } from '../utils/audioUtils';
+import { TrackArtwork, TrackCard } from './TrackCard';
 
 interface VaultViewProps {
   rankedTracks: Track[];
@@ -65,73 +66,70 @@ export function VaultView({
   onLoadSamples,
   onSyncLocalDemos,
 }: VaultViewProps) {
-  const [showSearch, setShowSearch] = useState(false);
+  const recentlyAdded = useMemo(() => {
+    return [...rankedTracks]
+      .sort((a, b) => b.createdAt - a.createdAt)
+      .slice(0, 6);
+  }, [rankedTracks]);
+
+  const hasActiveFilters =
+    typeFilter !== 'All' || statusFilter !== 'All' || searchQuery.trim().length > 0;
 
   return (
-    <div className="flex flex-col pb-40">
-      {/* Sticky Editorial Header */}
-      <header className="sticky top-0 z-20 border-b border-[#F3EFE6]/[0.06] bg-[#0D0D0F]/92 backdrop-blur-xl safe-top">
-        <div className="px-4 pb-3 pt-2">
-          <div className="flex items-center justify-between gap-2">
+    <div className="flex flex-col pb-6">
+      {/* Sticky Apple Music Library Header */}
+      <header className="sticky top-0 z-20 am-glass-heavy am-hairline-b safe-top">
+        <div className="px-4 pt-3 pb-3 sm:px-6 md:pt-5">
+          {/* Large Title Row */}
+          <div className="flex items-end justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-block h-2 w-2 rounded-full bg-[#B81D24] shadow-[0_0_10px_#B81D24]" />
-                <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8E8E98]">
-                  LOCAL VAULT · {totalCount} {totalCount === 1 ? 'DEMO' : 'DEMOS'}
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[rgba(235,235,245,0.45)]">
+                LXG Demo Vault ·{' '}
+                <span className="tabular-nums">
+                  {totalCount} {totalCount === 1 ? 'Demo' : 'Demos'}
                 </span>
-              </div>
-              <h1 className="mt-0.5 text-[22px] font-bold tracking-tight text-[#F3EFE6]">
-                LXG Demo Vault
-              </h1>
+              </p>
+              <h1 className="am-large-title mt-0.5 text-white">Library</h1>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowSearch((prev) => {
-                    if (prev) onSearchChange('');
-                    return !prev;
-                  });
-                }}
-                aria-label={showSearch ? 'Close search' : 'Search demos'}
-                className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
-                  showSearch || searchQuery
-                    ? 'border-[#B81D24]/60 bg-[#B81D24]/15 text-[#F3EFE6]'
-                    : 'border-[#F3EFE6]/10 bg-[#17171B] text-[#8E8E98] hover:text-[#F3EFE6]'
-                }`}
-              >
-                {showSearch ? (
-                  <X className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Search className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={onNavigateUpload}
-                aria-label="Import demos"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#B81D24] text-[#F3EFE6] shadow-[0_4px_14px_rgba(184,29,36,0.4)] transition-transform active:scale-90"
-              >
-                <Plus className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onNavigateUpload}
+              aria-label="Add demo to library"
+              className="am-press flex h-9 items-center gap-1.5 rounded-full bg-[#FA243C] px-3.5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(250,36,60,0.35)] transition-colors hover:bg-[#FF375F]"
+            >
+              <Plus className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+              <span>Add</span>
+            </button>
           </div>
 
-          {showSearch && (
-            <div className="mt-3">
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search title, key, vibe, or notes..."
-                autoFocus
-                className="w-full rounded-xl border border-[#F3EFE6]/12 bg-[#17171B] px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder-[#8E8E98] focus:border-[#B81D24] focus:outline-none"
-              />
-            </div>
-          )}
+          {/* iOS / macOS Rounded Search Input */}
+          <div className="relative mt-3">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[rgba(235,235,245,0.45)]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Search demos, keys, vibes, or notes"
+              aria-label="Search demos"
+              className="w-full rounded-[10px] bg-[#1C1C1E] py-2 pr-9 pl-9 text-[15px] text-white placeholder-[rgba(235,235,245,0.45)] ring-1 ring-white/[0.06] transition-shadow focus:ring-[#FA243C]/70 focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2.5 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/30"
+              >
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            )}
+          </div>
 
-          {/* Sort Mode Selector */}
+          {/* Sort Pills */}
           <div
             className="no-scrollbar mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5"
             role="tablist"
@@ -146,10 +144,10 @@ export function VaultView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onSortChange(opt.id)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
+                  className={`am-press shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
                     active
-                      ? 'bg-[#F3EFE6] text-[#0D0D0F]'
-                      : 'bg-[#17171B] text-[#8E8E98] border border-[#F3EFE6]/[0.07] hover:text-[#F3EFE6]'
+                      ? 'bg-[#FA243C] text-white shadow-[0_2px_10px_rgba(250,36,60,0.3)]'
+                      : 'bg-[#1C1C1E] text-[rgba(235,235,245,0.72)] ring-1 ring-white/[0.06] hover:bg-[#2C2C2E] hover:text-white'
                   }`}
                 >
                   {opt.label}
@@ -158,8 +156,8 @@ export function VaultView({
             })}
           </div>
 
-          {/* Type + Status Filter Chips */}
-          <div className="no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto">
+          {/* Type + Status Filter Pills */}
+          <div className="no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5">
             {(['All', 'Vocal', 'Beat'] as const).map((t) => {
               const active = typeFilter === t;
               return (
@@ -167,21 +165,20 @@ export function VaultView({
                   key={`type-${t}`}
                   type="button"
                   onClick={() => onTypeFilterChange(t)}
-                  className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`am-press shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                     active
-                      ? t === 'Beat'
-                        ? 'bg-[#C8963E]/25 text-[#E3B766] border border-[#C8963E]/60'
-                        : t === 'Vocal'
-                        ? 'bg-[#B81D24]/25 text-[#F2A3A7] border border-[#B81D24]/60'
-                        : 'bg-[#F3EFE6]/15 text-[#F3EFE6] border border-[#F3EFE6]/35'
-                      : 'bg-transparent text-[#8E8E98] border border-[#F3EFE6]/[0.06] hover:text-[#F3EFE6]'
+                      ? 'bg-[#FA243C] text-white'
+                      : 'bg-white/[0.06] text-[rgba(235,235,245,0.65)] hover:bg-white/[0.12] hover:text-white'
                   }`}
                 >
                   {t === 'All' ? 'All Types' : t === 'Vocal' ? 'Vocals' : 'Beats'}
                 </button>
               );
             })}
-            <span className="mx-0.5 h-3.5 w-px shrink-0 bg-[#F3EFE6]/10" aria-hidden="true" />
+            <span
+              className="mx-0.5 h-3.5 w-[0.5px] shrink-0 bg-white/[0.14]"
+              aria-hidden="true"
+            />
             {(['All', ...TRACK_STATUSES] as const).map((status) => {
               const active = statusFilter === status;
               return (
@@ -189,15 +186,13 @@ export function VaultView({
                   key={status}
                   type="button"
                   onClick={() => onStatusFilterChange(status)}
-                  className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  className={`am-press shrink-0 rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
                     active
-                      ? status === 'Release Ready'
-                        ? 'bg-[#5B7A6A]/30 text-[#B4DAC6] border border-[#5B7A6A]/60'
-                        : 'bg-[#B81D24]/20 text-[#F3EFE6] border border-[#B81D24]/50'
-                      : 'bg-transparent text-[#8E8E98] border border-[#F3EFE6]/[0.06] hover:text-[#F3EFE6]'
+                      ? 'bg-[#FA243C] text-white'
+                      : 'bg-white/[0.06] text-[rgba(235,235,245,0.65)] hover:bg-white/[0.12] hover:text-white'
                   }`}
                 >
-                  {status}
+                  {status === 'All' ? 'All Statuses' : status}
                 </button>
               );
             })}
@@ -205,25 +200,25 @@ export function VaultView({
         </div>
       </header>
 
-      {/* Track List or Empty State */}
-      <main className="flex-1 px-4 pt-4">
-        {/* Local iCloud/Mac Sync Banner */}
+      {/* Content Area */}
+      <div className="flex-1 px-4 pt-5 sm:px-6">
+        {/* Local iCloud / Mac Sync Progress */}
         {localSyncState.isSyncing && (
-          <div className="mb-3 rounded-2xl border border-[#B81D24]/45 bg-[#17171B] p-3.5">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-[#F3EFE6]">
-                Importing Unreleased Demos into IndexedDB...
+          <div className="am-card mb-5 p-4">
+            <div className="flex items-center justify-between gap-2 text-[13px]">
+              <span className="font-semibold text-white">
+                Syncing Unreleased Demos to Library…
               </span>
-              <span className="font-mono-tabular font-bold text-[#C8963E]">
+              <span className="tabular-nums font-semibold text-[#FA243C]">
                 {localSyncState.completed} / {localSyncState.total}
               </span>
             </div>
-            <p className="mt-1 truncate text-[11px] text-[#8E8E98]">
+            <p className="mt-1 truncate text-[12px] text-[rgba(235,235,245,0.6)]">
               {localSyncState.currentTitle}
             </p>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#0D0D0F]">
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
               <div
-                className="h-full rounded-full bg-[#B81D24] transition-[width] duration-200"
+                className="h-full rounded-full bg-[#FA243C] transition-[width] duration-200"
                 style={{
                   width: `${
                     localSyncState.total > 0
@@ -236,69 +231,75 @@ export function VaultView({
           </div>
         )}
 
+        {/* Sync Available Prompt */}
         {!localSyncState.isSyncing &&
           localSyncState.availableCount > 0 &&
           totalCount < localSyncState.availableCount && (
             <button
               type="button"
               onClick={onSyncLocalDemos}
-              className="mb-3 flex w-full items-center justify-between gap-3 rounded-2xl border border-[#C8963E]/40 bg-[#C8963E]/12 px-4 py-3 text-left transition-transform active:scale-[0.985]"
+              className="am-press am-card mb-5 flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#2C2C2E]"
             >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <FolderSync className="h-4 w-4 shrink-0 text-[#C8963E]" aria-hidden="true" />
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#FA243C]/15 text-[#FA243C]">
+                  <FolderSync className="h-4 w-4" aria-hidden="true" />
+                </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-[#F3EFE6]">
+                  <p className="truncate text-[13px] font-semibold text-white">
                     Sync Unreleased LXG Demos ({localSyncState.availableCount} found)
                   </p>
-                  <p className="truncate text-[11px] text-[#8E8E98]">
+                  <p className="truncate text-[12px] text-[rgba(235,235,245,0.6)]">
                     Vocal Songs/Demos &amp; Beats (Demos) from iCloud
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 rounded-xl bg-[#C8963E] px-2.5 py-1 text-[11px] font-bold text-[#0D0D0F]">
+              <span className="shrink-0 rounded-full bg-[#FA243C] px-3 py-1 text-[12px] font-semibold text-white">
                 Sync
               </span>
             </button>
           )}
 
+        {/* Empty State: No tracks in vault */}
         {totalCount === 0 && !localSyncState.isSyncing ? (
-          <div className="mt-6 flex flex-col items-center rounded-3xl border border-[#F3EFE6]/[0.07] bg-[#17171B] px-6 py-10 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#B81D24]/15 text-[#B81D24] ring-1 ring-[#B81D24]/30">
+          <div className="am-card mt-4 flex flex-col items-center px-6 py-12 text-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FA243C]/15 text-[#FA243C] ring-1 ring-[#FA243C]/25">
               <Disc3 className="h-8 w-8" aria-hidden="true" />
             </div>
-            <h2 className="mt-5 text-lg font-bold text-[#F3EFE6]">
-              Your Vault is Empty
-            </h2>
-            <p className="mt-2 max-w-[28ch] text-sm leading-relaxed text-[#8E8E98]">
-              Drop in your <code className="text-[#F3EFE6]">.mp3</code>,{' '}
-              <code className="text-[#F3EFE6]">.wav</code>, or{' '}
-              <code className="text-[#F3EFE6]">.m4a</code> demos. Everything stays
-              offline on your device via IndexedDB.
+            <h2 className="am-title-2 mt-5 text-white">Your Library is Empty</h2>
+            <p className="mt-2 max-w-[30ch] text-[14px] leading-relaxed text-[rgba(235,235,245,0.6)]">
+              Add your <code className="text-white/90">.mp3</code>,{' '}
+              <code className="text-white/90">.wav</code>, or{' '}
+              <code className="text-white/90">.m4a</code> demos. Everything stays
+              offline on your device.
             </p>
-            <div className="mt-6 flex w-full flex-col gap-2.5">
+            <div className="mt-6 flex w-full max-w-xs flex-col gap-2.5">
               <button
                 type="button"
                 onClick={onNavigateUpload}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#B81D24] px-5 py-3.5 text-sm font-semibold text-[#F3EFE6] shadow-[0_8px_24px_rgba(184,29,36,0.35)] transition-transform active:scale-[0.98]"
+                className="am-press flex w-full items-center justify-center gap-2 rounded-xl bg-[#FA243C] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_8px_24px_rgba(250,36,60,0.3)] transition-colors hover:bg-[#FF375F]"
               >
-                <Plus className="h-4 w-4" aria-hidden="true" />
+                <Plus className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
                 Import Audio Demos
               </button>
               <button
                 type="button"
                 onClick={onLoadSamples}
                 disabled={isSeedingSamples}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#F3EFE6]/12 bg-[#0D0D0F] px-5 py-3 text-sm font-medium text-[#F3EFE6]/90 transition-colors hover:border-[#C8963E]/50 hover:text-[#F3EFE6] disabled:opacity-50"
+                className="am-press flex w-full items-center justify-center gap-2 rounded-xl bg-[#2C2C2E] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#3A3A3C] disabled:opacity-50"
               >
-                <Sparkles className="h-4 w-4 text-[#C8963E]" aria-hidden="true" />
-                {isSeedingSamples ? 'Generating Sample Audio...' : 'Load 3 Playable Sample Demos'}
+                <Sparkles className="h-4 w-4 text-[#FA243C]" aria-hidden="true" />
+                {isSeedingSamples
+                  ? 'Generating Sample Audio…'
+                  : 'Load 3 Playable Sample Demos'}
               </button>
             </div>
           </div>
         ) : rankedTracks.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-[#F3EFE6]/[0.07] bg-[#17171B] p-6 text-center">
-            <p className="text-sm font-medium text-[#F3EFE6]">
-              No demos match this filter.
+          /* Empty State: No filter matches */
+          <div className="am-card mt-6 flex flex-col items-center p-8 text-center">
+            <p className="text-[15px] font-semibold text-white">No Results</p>
+            <p className="mt-1 text-[13px] text-[rgba(235,235,245,0.6)]">
+              No demos match your current search or filters.
             </p>
             <button
               type="button"
@@ -307,27 +308,108 @@ export function VaultView({
                 onStatusFilterChange('All');
                 onSearchChange('');
               }}
-              className="mt-3 rounded-xl bg-[#0D0D0F] px-4 py-2 text-xs font-semibold text-[#F3EFE6] border border-[#F3EFE6]/12"
+              className="am-press mt-4 rounded-full bg-[#FA243C] px-4 py-1.5 text-[13px] font-semibold text-white"
             >
               Reset Filters
             </button>
           </div>
         ) : (
-          <div className="flex flex-col gap-2.5">
-            {rankedTracks.map((track, idx) => (
-              <TrackCard
-                key={track.id}
-                track={track}
-                rank={idx + 1}
-                isActive={activeTrackId === track.id}
-                isPlaying={isPlaying}
-                onOpenSheet={onOpenSheet}
-                onPlayToggle={onPlayToggle}
-              />
-            ))}
+          <div className="space-y-7">
+            {/* Recently Added Horizontal Artwork Row */}
+            {!hasActiveFilters && recentlyAdded.length > 0 && (
+              <section aria-labelledby="recently-added-heading">
+                <div className="mb-3 flex items-baseline justify-between">
+                  <h2 id="recently-added-heading" className="am-title-2 text-white">
+                    Recently Added
+                  </h2>
+                  <span className="text-[12px] font-medium text-[rgba(235,235,245,0.45)]">
+                    Latest {recentlyAdded.length}
+                  </span>
+                </div>
+
+                <div className="no-scrollbar -mx-4 flex snap-x gap-3.5 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6">
+                  {recentlyAdded.map((track) => {
+                    const isActive = activeTrackId === track.id;
+                    const resolvedType =
+                      track.trackType ??
+                      (track.vibeTag === 'Beat Only' ? 'Beat' : 'Vocal');
+
+                    return (
+                      <div
+                        key={`recent-${track.id}`}
+                        className="group w-[138px] shrink-0 snap-start sm:w-[154px]"
+                      >
+                        <div
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => onOpenSheet(track)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              onOpenSheet(track);
+                            }
+                          }}
+                          className="cursor-pointer rounded-[12px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FA243C]"
+                        >
+                          <TrackArtwork
+                            track={track}
+                            isActive={isActive}
+                            isPlaying={isPlaying}
+                            size="card"
+                            onPlayToggle={onPlayToggle}
+                          />
+                          <div className="mt-2 space-y-0.5 px-0.5">
+                            <p
+                              className={`truncate text-[13px] font-medium tracking-[-0.01em] ${
+                                isActive ? 'text-[#FA243C]' : 'text-white'
+                              }`}
+                            >
+                              {track.title}
+                            </p>
+                            <p className="truncate text-[12px] text-[rgba(235,235,245,0.6)]">
+                              {resolvedType}
+                              {track.combinedScore !== null
+                                ? ` · ${formatScore(track.combinedScore)}`
+                                : ''}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {/* Track List Section */}
+            <section aria-labelledby="ranked-demos-heading">
+              <div className="mb-2.5 flex items-baseline justify-between">
+                <h2 id="ranked-demos-heading" className="am-title-2 text-white">
+                  {hasActiveFilters ? 'Matching Demos' : 'Songs'}
+                </h2>
+                <span className="tabular-nums text-[12px] font-medium text-[rgba(235,235,245,0.45)]">
+                  {rankedTracks.length}{' '}
+                  {rankedTracks.length === 1 ? 'track' : 'tracks'}
+                </span>
+              </div>
+
+              <div className="overflow-hidden rounded-2xl bg-[#1C1C1E]/75 ring-1 ring-white/[0.06]">
+                {rankedTracks.map((track, idx) => (
+                  <TrackCard
+                    key={track.id}
+                    track={track}
+                    rank={idx + 1}
+                    isActive={activeTrackId === track.id}
+                    isPlaying={isPlaying}
+                    onOpenSheet={onOpenSheet}
+                    onPlayToggle={onPlayToggle}
+                  />
+                ))}
+              </div>
+            </section>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }
